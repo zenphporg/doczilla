@@ -12,7 +12,4 @@
 /.prettierignore export-ignore
 /.prettierrc export-ignore
 /release.config.js export-ignore
-/package.json export-ignore
-/CHANGELOG.md export-ignore
-/README.md export-ignore
-/CONTRIBUTING.md export-ignore
+/.gitlab-cy.yml export-ignore
