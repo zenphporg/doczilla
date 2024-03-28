@@ -1,0 +1,14 @@
+stages:
+  - release
+
+release:
+  stage: release
+  image: node:20.10.0
+  before_script:
+    - npm install
+  script:
+    - npx semantic-release
+  only:
+    - main
+  variables:
+    GITLAB_TOKEN: $GITLAB_TOKEN
