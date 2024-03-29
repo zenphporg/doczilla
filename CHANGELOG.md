@@ -1,5 +1,17 @@
 # Release Notes
 
+## [1.0.1](https://gitlab.com/zenphp/doczilla/compare/v1.0.0...v1.0.1) (2024-03-29)
+
+
+### Bug Fixes
+
+* updates to fix installation ([2e790b3](https://gitlab.com/zenphp/doczilla/commit/2e790b3f42477c93c0836585fb3498320d3b63d7))
+
+
+### Work in Progress
+
+* additional changes for 1.0 ([62dca79](https://gitlab.com/zenphp/doczilla/commit/62dca792a7eea9904a80a1ba49191bff152151bb))
+
 # 1.0.0 (2024-03-28)
 
 
