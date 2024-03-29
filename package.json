@@ -2,13 +2,17 @@
   "private": "true",
   "type": "module",
   "scripts": {
-    "setup": "node ./bin/setup.js",
-    "prebuild": "node ./bin/prebuild.js",
     "build": "vitepress build",
     "dev": "vitepress dev",
     "preview": "vitepress preview",
     "cn": "npm update",
-    "fix": "npx lint-staged"
+    "fix": "npx lint-staged",
+    "setup": "node ./bin/setup.js",
+    "prebuild": "node ./bin/prebuild.js",
+    "build:search": "node ./bin/tasks.js search",
+    "build:versions": "node ./bin/tasks.js versions",
+    "build:sidebar": "node ./bin/tasks.js sidebar",
+    "pull:docs": "node ./bin/tasks.js pull"
   },
   "dependencies": {
     "@headlessui/vue": "^1.7.19",

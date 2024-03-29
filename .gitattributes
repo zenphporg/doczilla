@@ -12,4 +12,4 @@
 /.prettierignore export-ignore
 /.prettierrc export-ignore
 /release.config.js export-ignore
-/.gitlab-cy.yml export-ignore
+/.gitlab-ci.yml export-ignore

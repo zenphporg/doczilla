@@ -18,13 +18,14 @@ const configFilePath = path.join(process.cwd(), '.vitepress/config.js');
 
 // Helper functions
 const isMarkdownFile = (file) => file.endsWith('.md');
-const createSlug = (text) =>
-  text
-    .replace(/\{\..*?\}/g, '')
-    .trim()
+const createSlug = (text) => {
+  return text
     .toLowerCase()
-    .split(' ')
-    .join('-');
+    .trim()
+    .replace(/[^\w\s-]/g, '') // Remove punctuation and special characters
+    .replace(/[\s_-]+/g, '-') // Replace spaces, underscores, and hyphens with a single hyphen
+    .replace(/^-+|-+$/g, ''); // Remove leading and trailing hyphens
+};
 
 // Function to process and clean the content
 const processContent = (content) => {

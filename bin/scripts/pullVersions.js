@@ -5,12 +5,12 @@ import { fileURLToPath } from 'url';
 import { logWithColor } from './logger.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DOCS_VERSIONS = ['2.0', '1.0'];
+const DOCS_VERSIONS = JSON.parse(process.env.DOC_VERSIONS);
 const REPO_URL = process.env.REPO_URL || null;
 
 const cloneOrUpdate = (version) => {
   return new Promise((resolve, reject) => {
-    const versionDir = path.join(__dirname, '../src', version);
+    const versionDir = path.join(__dirname, '../../src', version);
 
     if (fs.existsSync(versionDir)) {
       logWithColor(`Pulling latest documentation updates for ${version}...`, 'yellow');

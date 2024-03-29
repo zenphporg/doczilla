@@ -1,19 +1,12 @@
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { generateVersions } from './versionBuilder.js';
-import { generateSidebar } from './sidebarBuilder.js';
-import { generateIndex } from './searchBuilder.js';
-import { logWithColor } from './logger.js';
-import { pullVersions } from './pullVersions.js';
-
-const execAsync = promisify(exec);
+import { logWithColor } from './scripts/logger.js';
+import { runPullVersions, runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.js';
 
 async function setupDocs() {
   try {
-    await pullVersions();
-    await generateVersions();
-    await generateSidebar();
-    await generateIndex();
+    await runPullVersions();
+    await runGenerateVersions();
+    await runGenerateSidebar();
+    await runGenerateIndex();
 
     logWithColor('Setup completed successfully.', 'green');
   } catch (error) {

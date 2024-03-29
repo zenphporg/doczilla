@@ -56,7 +56,7 @@ const shouldShowGitHubLink = computed(() => theme.value.githubUrl != false);
 const shouldShowGitlabLink = computed(() => theme.value.gitlabUrl != false);
 const shouldShowTwitterLink = computed(() => theme.value.twitterUrl != false);
 const shouldShowNavItems = computed(() => theme.value.nav?.length > 0);
-const shouldShowVersionPicker = computed(() => versions?.length > 0);
+const shouldShowVersionPicker = computed(() => versions?.length > 1);
 
 function setIsOpen(value) {
   isOpen.value = value;

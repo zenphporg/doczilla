@@ -1,13 +1,11 @@
-import { generateVersions } from './versionBuilder.js';
-import { generateSidebar } from './sidebarBuilder.js';
-import { generateIndex } from './searchBuilder.js';
-import { logWithColor } from './logger.js';
+import { logWithColor } from './scripts/logger.js';
+import { runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.js';
 
 async function prebuild() {
   try {
-    await generateVersions();
-    await generateSidebar();
-    await generateIndex();
+    await runGenerateVersions();
+    await runGenerateSidebar();
+    await runGenerateIndex();
 
     logWithColor('Prebuild completed successfully.', 'green');
   } catch (error) {

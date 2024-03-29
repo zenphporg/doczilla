@@ -1,22 +1,24 @@
 import fs from 'fs';
 import https from 'https';
-import dotenv from 'dotenv';
+import siteConfig from '../../.vitepress/config.js';
 import { MeiliSearch } from 'meilisearch';
 import { logWithColor } from './logger.js';
 
-dotenv.config();
-
-const httpsAgent = new https.Agent({
-  rejectUnauthorized: false,
-});
-
-const client = new MeiliSearch({
-  host: process.env.SEARCH_LOCAL,
-  apiKey: process.env.SEARCH_KEY,
-  httpsAgent,
-});
-
 async function indexSearchData() {
+  if (siteConfig.themeConfig.search.provider !== 'meilisearch') {
+    return;
+  }
+
+  const httpsAgent = new https.Agent({
+    rejectUnauthorized: false,
+  });
+
+  const client = new MeiliSearch({
+    host: process.env.SEARCH_LOCAL,
+    apiKey: process.env.SEARCH_KEY,
+    httpsAgent,
+  });
+
   try {
     const indexName = process.env.INDEX_NAME;
     const index = client.index(indexName);

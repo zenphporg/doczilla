@@ -1,13 +1,12 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import { defineConfigWithTheme } from 'vitepress';
 import anchor from 'markdown-it-anchor';
 import MarkdownItContainer from 'markdown-it-container';
 import { versions } from './theme/data/versions.js';
 import { sidebar } from './theme/data/sidebar.js';
 
-dotenv.config();
-
-const defaultVersion = versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text);
+const defaultVersion =
+  versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : '1.0';
 
 import viteConfig from '../vite.config.js';
 
@@ -175,7 +174,7 @@ export default defineConfigWithTheme({
     gitlabUrl: 'https://gitlab.com/zenphp/doczilla',
     twitterUrl: 'https://twitter.com/secondmanveran',
     search: {
-      provider: 'meilisearch',
+      provider: 'local',
       options: {
         placeholder: 'Search ...',
         host: process.env.SEARCH_HOST,
