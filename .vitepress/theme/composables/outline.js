@@ -1,6 +1,6 @@
 import { throttleAndDebounce } from '@/support/utils.js';
 
-const PAGE_OFFSET = 33;
+const PAGE_OFFSET = 40;
 
 export function getHeaders(range = [1, 6]) {
   if (typeof document === 'undefined') {
@@ -109,6 +109,12 @@ export function useActiveAnchor(container) {
     const innerHeight = window.innerHeight;
     const offsetHeight = document.body.offsetHeight;
     const isBottom = Math.abs(scrollY + innerHeight - offsetHeight) < 1;
+    const isTop = scrollY <= PAGE_OFFSET; // Check if near the top
+
+    if (isTop) {
+      clearActiveLink(); // Clear active link if at the top
+      return;
+    }
 
     if (anchors.length && isBottom) {
       activateLink(anchors[anchors.length - 1].hash);
@@ -124,6 +130,14 @@ export function useActiveAnchor(container) {
         activateLink(hash);
         return;
       }
+    }
+  }
+
+  function clearActiveLink() {
+    if (prevActiveLink) {
+      prevActiveLink.classList.remove('!text-primary-500');
+      prevActiveLink.classList.remove('!border-primary-500');
+      prevActiveLink = null;
     }
   }
 
@@ -152,10 +166,6 @@ function getAnchorTop(anchor) {
 
 function isAnchorActive(index, anchor, nextAnchor) {
   const scrollTop = window.scrollY;
-
-  if (index === 0 && scrollTop === 0) {
-    return [true, null];
-  }
 
   if (scrollTop < getAnchorTop(anchor)) {
     return [false, null];

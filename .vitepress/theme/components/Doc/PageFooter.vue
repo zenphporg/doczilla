@@ -17,17 +17,21 @@ const useBase = (path) => {
 </script>
 
 <template>
-  <div class="mt-10 border-t border-surface-200 dark:border-surface-700">
+  <div class="my-4 border-t border-surface-200 dark:border-surface-700">
     <!-- Prev/Next Links -->
-    <div v-if="control.prev?.link || control.next?.link" class="flex items-center w-full xl:w-[38rem] pt-8">
-      <PrevNextLink v-if="control.prev?.link" :href="useBase(control.prev?.link ?? '')" class="justify-start w-1/2">
+    <div v-if="control.prev?.link || control.next?.link" class="flex items-center w-full px-[10px] pt-4">
+      <PrevNextLink
+        v-if="control.prev?.link"
+        :href="useBase(control.prev?.link ?? '')"
+        class="justify-start w-1/2 py-6">
         <template #preLabel>
-          <div class="flex items-start">
+          <div class="flex items-start transition-transform ease-linear group-hover:translate-x-4">
             <div>
-              <div class="mb-1 pl-4 text-xs font-[650] uppercase text-primary-600">Previous</div>
-              <div class="flex items-center justify-start text-surface-700 dark:text-surface-400">
+              <div class="mb-1 pl-[26px] text-xs font-[650] uppercase text-primary-500">Previous</div>
+              <div
+                class="flex items-center justify-start transition-colors ease-in-out group-hover:text-primary-500 text-surface-700 dark:text-surface-400">
                 <i
-                  class="icon-[heroicons--chevron-right-solid] mr-2 rotate-180 shrink-0 fill-surface-700 dark:fill-surface-400" />
+                  class="icon-[heroicons--chevron-right-solid] invisible [transition:visibility] ease-in-out group-hover:visible mr-2 rotate-180 shrink-0 text-primary-500" />
                 <span>{{ control.prev.text }}</span>
               </div>
             </div>
@@ -38,15 +42,17 @@ const useBase = (path) => {
       <PrevNextLink
         v-if="control.next?.link"
         :href="useBase(control.next?.link ?? '')"
-        class="justify-end"
+        class="justify-end py-6 group"
         :class="[control.prev?.link ? 'w-1/2' : 'w-full']">
         <template #postLabel>
-          <div class="flex-row items-end">
+          <div class="flex-row items-end transition-transform ease-linear group-hover:-translate-x-4">
             <div>
-              <div class="mb-1 pr-4 text-right text-xs font-[650] uppercase text-primary-600">Next</div>
-              <div class="flex items-center justify-end text-surface-700 dark:text-surface-400">
+              <div class="mb-1 pr-[26px] text-right text-xs font-[650] uppercase text-primary-500">Next</div>
+              <div
+                class="flex items-center justify-end transition-colors ease-in-out group-hover:text-primary-500 text-surface-700 dark:text-surface-400">
                 <span>{{ control.next.text }}</span>
-                <i class="icon-[heroicons--chevron-right-solid] ml-2 shrink-0 text-surface-700 dark:text-surface-400" />
+                <i
+                  class="icon-[heroicons--chevron-right-solid] invisible [transition:visibility] ease-in-out group-hover:visible ml-2 shrink-0 text-primary-500" />
               </div>
             </div>
           </div>

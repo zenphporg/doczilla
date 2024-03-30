@@ -1,12 +1,14 @@
-export function getFlatSideBarLinks(sidebar) {
+export function getFlatSideBarLinks(menuBlocks) {
   let links = [];
 
-  for (const entry of sidebar) {
-    if (entry.items) {
-      links.push(...entry.items);
-    } else {
-      links.push(entry);
+  if (Array.isArray(menuBlocks)) {
+    for (const block of menuBlocks) {
+      if (block.items && Array.isArray(block.items)) {
+        links.push(...block.items);
+      }
     }
+  } else {
+    console.error('menuBlocks is not iterable:', menuBlocks);
   }
 
   return links;

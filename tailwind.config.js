@@ -12,6 +12,16 @@ export default {
   theme: {
     colors: defaultColors,
     extend: {
+      gridTemplateColumns: {
+        large: '18rem 1fr',
+        small: '0 100%',
+        outline: '1fr minmax(min-content, 18rem)',
+        noline: '100% 0',
+      },
+      gridTemplateRows: {
+        layout: '3.3rem 1fr 2.5rem',
+        content: '1fr min-content',
+      },
       colors: {
         primary: {
           50: 'lch(var(--color-primary-50) / <alpha-value>)',

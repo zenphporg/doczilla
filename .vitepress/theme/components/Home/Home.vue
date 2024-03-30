@@ -18,7 +18,7 @@ const year = date.getFullYear();
   <main class="relative w-full">
     <Header />
     <div class="grid grid-cols-1 mt-10 lg:grid-cols-2 lg:mt-20">
-      <div class="">
+      <div>
         <img
           class="w-[467px] md:w-[480px] lg:w-full drop-shadow-[0_20px_20px_lch(var(--color-black)/.80)] dark:drop-shadow-[0_20px_20px_lch(var(--color-amber-500)/.50)]"
           src="/logo.svg"
@@ -33,8 +33,11 @@ const year = date.getFullYear();
         <div class="flex items-center pb-8 mt-12 gap-x-6">
           <a
             :href="`/${version}/${page}`"
-            class="px-5 py-3 text-lg font-medium uppercase transition-colors border rounded-full shadow border-primary-600/50 duration-400 text-surface-950 bg-gradient-to-br from-warning-800 to-primary-300 hover:to-primary-500 hover:shadow-md shadow-black/60 hover:shadow-black/60">
-            Get started
+            class="px-5 py-3 text-lg transition-all border rounded-full shadow group border-primary-500/80 duration-400 bg-gradient-to-br from-warning-800 to-primary-300 hover:to-primary-500 hover:shadow-md shadow-black/60 hover:shadow-black/60">
+            <span
+              class="inline-block font-medium text-transparent uppercase bg-gradient-to-br from-surface-700 to-surface-950 bg-clip-text">
+              Get Started
+            </span>
           </a>
           <a
             :href="gitlab"
@@ -243,7 +246,7 @@ const year = date.getFullYear();
         >
       </div>
       <div class="flex items-center justify-center lg:justify-end">
-        &copy;{{ data }} {{ company }}. All Rights Reserved.
+        &copy;{{ year }} {{ company }}. All Rights Reserved.
       </div>
     </footer>
   </main>

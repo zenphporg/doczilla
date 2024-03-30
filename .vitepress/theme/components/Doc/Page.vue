@@ -1,29 +1,42 @@
 <script setup>
 import AsideOutline from '@/components/Doc/AsideOutline.vue';
 import PrevNext from '@/components/Doc/PageFooter.vue';
-import ScrollTop from '@/components/Doc/ScrollTop.vue';
+import NotFound from '@/components/Doc/NotFound.vue';
 
-const { page } = useData();
+const { page, theme } = useData();
 
 const shouldShowOutline = computed(() => {
   return page.value.frontmatter.hasOwnProperty('outline') ? page.value.frontmatter.outline : true;
 });
+
+const shouldShowPrevNext = computed(() => {
+  const sidebar = theme.value.sidebar;
+  for (const path in sidebar) {
+    if (Array.isArray(sidebar[path])) {
+      for (const block of sidebar[path]) {
+        if (block.items && Array.isArray(block.items) && block.items.length > 1) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+});
 </script>
-
 <template>
-  <div>
-    <div class="prose max-w-none xl:max-w-[38rem] dark:prose-invert">
-      <Content />
+  <div
+    class="col-[2_/_3] row-[2_/_3] relative bg-white dark:bg-surface-800 grid grid-cols-noline xl:grid-cols-outline grid-rows-content lg:border-l border-surface-200 dark:border-surface-700">
+    <div class="col-[1_/_2] row-[1_/_2] z-10 prose max-w-none dark:prose-invert px-10 py-10">
+      <NotFound v-if="page.isNotFound" />
+      <Content v-else />
     </div>
-    <PrevNext />
-
-    <div
-      class="fixed bg-white dark:bg-surface-800 z-20 top-[3.3rem] bottom-[50px] right-[max(0px,calc(50%-45rem))] w-[19.5rem] py-10 overflow-y-auto hidden xl:block">
-      <div v-if="shouldShowOutline" class="px-8">
-        <h2 class="text-sm font-medium uppercase text-surface-800 aside-header dark:text-surface-400">On this page</h2>
+    <div class="col-[2_/_3] row-[1_/_3] px-8">
+      <template v-if="shouldShowOutline">
         <AsideOutline />
-      </div>
+      </template>
     </div>
-    <ScrollTop />
+    <div class="col-[1_/_2] row-[2_/_3]">
+      <PrevNext v-if="shouldShowPrevNext" />
+    </div>
   </div>
 </template>

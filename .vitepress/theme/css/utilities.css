@@ -13,6 +13,11 @@
   h2 {
     @apply mb-3;
   }
+  h2,
+  h3,
+  h4 {
+    @apply pt-12 border-t border-surface-300/40 dark:border-surface-600/40 mt-8 mb-6;
+  }
   ul {
     @apply list-none px-0;
   }
@@ -26,7 +31,7 @@
     @apply bg-inherit;
   }
   a {
-    @apply font-medium no-underline border-b hover:border-b-2 border-surface-700 dark:border-surface-400;
+    @apply font-medium text-primary-500/90 no-underline hover:border-b border-primary-500;
   }
   div[class*="language-"] pre {
     @apply bg-[var(--shiki-color-background)];
@@ -325,82 +330,11 @@
   @apply border-[var(--tw-prose-invert-links)];
 }
 
-.doc-heading {
-  @apply scroll-mt-[140px] lg:scroll-mt-[80px];
-
-  .header-anchor {
-    @apply -ml-4 py-0 no-underline opacity-0;
-  }
-
-  &:hover {
-    .header-anchor {
-      @apply ml-0 duration-300 ease-in-out text-primary-500 no-underline border-primary-500 opacity-100 transition-all;
-    }
-  }
-}
-
 /* Table of Contents */
 @screen xl {
   .table-of-contents {
     @apply hidden;
   }
-}
-
-.reflection {
-  background-image: url("/splash.svg");
-  background-position: bottom center;
-  background-size: 100%;
-  background-color: transparent;
-  transform: rotatex(180deg) translatey(-2px);
-  -webkit-mask-image: linear-gradient(transparent 30%, black 100%);
-  opacity: 0.5;
-  filter: blur(2px) brightness(1);
-}
-
-.vp-code-group {
-  @apply mt-4 bg-gray-800 dark:bg-gray-950 rounded-lg;
-
-  .tabs {
-    @apply relative flex bg-gray-800 dark:bg-gray-950 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px] shadow-neutral-400/40 dark:shadow-neutral-600/60 -mx-6 px-3 py-0 sm:mx-0 sm:rounded-[8px_8px_0_0];
-
-    input {
-      @apply fixed opacity-0 pointer-events-none;
-    }
-
-    label {
-      @apply relative inline-block leading-[48px] text-sm font-medium text-[color:var(--vp-code-tab-text-color)] whitespace-nowrap cursor-pointer transition-[color] duration-[0.25s] px-3 py-0 border-b-transparent border-b border-solid after:absolute after:z-[1] after:h-0.5 after:content-[''] after:bg-transparent after:transition-[background-color] after:duration-[0.25s] after:rounded-sm after:-bottom-px after:inset-x-2;
-    }
-  }
-
-  label:hover {
-    @apply text-[color:var(--vp-code-tab-hover-text-color)];
-  }
-
-  .vp-code-group input:checked + label {
-    @apply text-[color:var(--vp-code-tab-active-text-color)] after:bg-[color:var(--vp-code-tab-active-bar-color)];
-  }
-
-  div[class*="language-"],
-  .vp-block {
-    @apply hidden mt-0 rounded-t-none;
-  }
-
-  div[class*="language-"].active,
-  .vp-block.active {
-    @apply block;
-  }
-
-  .blocks {
-    @apply pb-3;
-  }
-
-  pre {
-    @apply my-0 rounded-none;
-  }
-}
-
-.vp-block {
-  @apply px-6 py-5;
 }
 
 .kbd {

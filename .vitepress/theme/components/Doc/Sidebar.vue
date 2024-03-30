@@ -3,6 +3,7 @@ import SidebarItem from '@/components/Doc/SidebarItem.vue';
 import Logo from '@/components/Doc/Logo.vue';
 
 const { site, theme } = useData();
+const { route } = useRouter();
 
 const props = defineProps({
   version: {
@@ -30,14 +31,14 @@ const sidebarItems = computed(() =>
 
 <template>
   <nav class="flex flex-col gap-6">
-    <Logo class="lg:hidden mx-auto flex-shrink-0 h-[48px] mb-2 text-surface-500 dark:text-white" :alt="site.title" />
+    <Logo class="lg:hidden flex-shrink-0 w-[248px] mb-2" :alt="site.title" />
     <div v-for="entry in sidebarItems" :key="entry.text">
       <div v-if="entry.items">
         <span class="font-semibold text-surface-800 dark:text-surface-200">
           {{ entry.text }}
         </span>
         <div v-if="entry.items.length" class="mt-2">
-          <SidebarItem v-for="subItem in entry.items" :key="subItem.text" :item="subItem" />
+          <SidebarItem v-for="subItem in entry.items" :key="subItem.text" :item="subItem" :entry="route.path" />
         </div>
       </div>
       <div v-else>

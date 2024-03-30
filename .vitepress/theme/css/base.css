@@ -382,13 +382,33 @@
   --tw-prose-invert-links: theme("colors.surface.400");
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
 html {
-  @apply h-full;
+  -webkit-text-size-adjust: 100%;
+  @apply leading-6 text-base;
   scroll-behavior: smooth;
 }
 
 html.dark {
-  /* vitepress native overrides */
   --shiki-color-background: theme("colors.gray.950");
   --vp-code-tab-divider: theme("colors.gray.800");
 
@@ -403,10 +423,17 @@ html.dark {
   --color-surface-800: var(--color-zinc-800);
   --color-surface-900: var(--color-zinc-900);
   --color-surface-950: var(--color-zinc-950);
+
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-white dark:bg-surface-900/50 min-h-full subpixel-antialiased;
+  font-synthesis: style;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @apply m-0 w-full min-w-80 leading-6 text-base font-normal text-surface-800 bg-white dark:bg-surface-900/50 antialiased;
 }
 
 [x-cloak] {
@@ -426,4 +453,26 @@ body {
   100% {
     opacity: 1;
   }
+}
+
+a,
+area,
+button,
+[role="button"],
+input,
+label,
+select,
+summary,
+textarea {
+  touch-action: manipulation;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
 }

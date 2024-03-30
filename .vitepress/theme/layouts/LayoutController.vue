@@ -1,6 +1,7 @@
 <script setup>
 import DocLayout from '@/components/Doc/Layout.vue';
 import HomeLayout from '@/components/Home/Layout.vue';
+//import PageLayout from '@/components/Page/Layout.vue';
 
 const { frontmatter } = useData();
 

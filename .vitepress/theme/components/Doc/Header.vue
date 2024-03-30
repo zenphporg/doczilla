@@ -39,6 +39,7 @@ onContentUpdated(() => {
   setIsOpen(false);
   setDotMenuOpen(false);
 });
+
 const breakpoints = useBreakpoints(breakpointsTailwind);
 const largerThanSm = breakpoints.greater('md');
 
@@ -68,8 +69,7 @@ function setDotMenuOpen(value) {
 </script>
 
 <template>
-  <header
-    class="bg-white/80 dark:bg-surface-900/80 backdrop-blur border-b dark:border-surface-700 sticky top-0 lg:ml-[19.5rem] border-l border-surface-200 z-20 h-[3.3rem] flex-none">
+  <header class="border-b w-full dark:border-surface-700 border-l border-surface-200 h-[3.3rem]">
     <div class="px-4 mx-auto h-[3.3rem]">
       <div class="flex items-center h-[3.3rem] gap-4">
         <button type="button" @click="setIsOpen(true)" class="text-surface-600 lg:hidden dark:text-surface-400">
