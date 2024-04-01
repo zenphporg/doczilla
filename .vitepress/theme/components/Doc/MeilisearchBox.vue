@@ -89,14 +89,15 @@ const truncateString = (str) => {
 
 const handleClose = () => {
   open.value = false;
+  rawQuery.value = '';
+  filteredResults.value = [];
   emit('close');
 };
 
 const onSelect = (item) => {
   handleClose();
-
   rawQuery.value = '';
-
+  filteredResults.value = [];
   router.go(item.url);
 };
 </script>

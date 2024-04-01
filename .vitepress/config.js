@@ -174,7 +174,7 @@ export default defineConfigWithTheme({
     gitlabUrl: 'https://gitlab.com/zenphp/doczilla',
     twitterUrl: 'https://twitter.com/secondmanveran',
     search: {
-      provider: 'local',
+      provider: 'local', // local or meilisearch only
       options: {
         placeholder: 'Search ...',
         host: process.env.SEARCH_HOST,

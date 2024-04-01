@@ -61,6 +61,7 @@ html:not(.dark) .vp-code span {
 
   .header-anchor {
     @apply absolute -ml-6 no-underline inline-block opacity-0;
+    scroll-margin-top: 101px;
   }
 
   &:hover {

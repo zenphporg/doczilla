@@ -16,7 +16,7 @@
   h2,
   h3,
   h4 {
-    @apply pt-12 border-t border-surface-300/40 dark:border-surface-600/40 mt-8 mb-6;
+    @apply pt-6 border-t border-surface-300/40 dark:border-surface-600/40 mt-0 mb-6;
   }
   ul {
     @apply list-none px-0;

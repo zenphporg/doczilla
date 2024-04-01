@@ -407,7 +407,6 @@ html {
   @apply leading-6 text-base;
   scroll-behavior: smooth;
 }
-
 html.dark {
   --shiki-color-background: theme("colors.gray.950");
   --vp-code-tab-divider: theme("colors.gray.800");

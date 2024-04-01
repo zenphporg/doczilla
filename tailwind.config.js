@@ -13,13 +13,13 @@ export default {
     colors: defaultColors,
     extend: {
       gridTemplateColumns: {
-        large: '18rem 1fr',
+        large: 'minmax(min-content, 18rem) 1fr',
         small: '0 100%',
         outline: '1fr minmax(min-content, 18rem)',
         noline: '100% 0',
       },
       gridTemplateRows: {
-        layout: '3.3rem 1fr 2.5rem',
+        layout: 'auto 1fr auto',
         content: '1fr min-content',
       },
       colors: {
