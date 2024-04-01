@@ -1,5 +1,17 @@
 # Release Notes
 
+## [1.0.2](https://gitlab.com/zenphp/doczilla/compare/v1.0.1...v1.0.2) (2024-04-01)
+
+
+### Bug Fixes
+
+* grids, sticky header, scroll issues ([5de9689](https://gitlab.com/zenphp/doczilla/commit/5de96891b679159a66a2a54b9d9753c719bc139d))
+
+
+### Work in Progress
+
+* restyling for css grid and home page ([0f36dc7](https://gitlab.com/zenphp/doczilla/commit/0f36dc7f1225cb132a81b22b3a005d165284aeb1))
+
 ## [1.0.1](https://gitlab.com/zenphp/doczilla/compare/v1.0.0...v1.0.1) (2024-03-29)
 
 
