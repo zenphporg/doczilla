@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { defineConfigWithTheme } from 'vitepress';
-import anchor from 'markdown-it-anchor';
 import MarkdownItContainer from 'markdown-it-container';
 import { versions } from './theme/data/versions.js';
 import { sidebar } from './theme/data/sidebar.js';
@@ -18,6 +17,7 @@ export default defineConfigWithTheme({
   srcDir: './src',
   outDir: './dist',
   markdown: {
+    lineNumbers: true,
     image: {
       lazyLoading: true,
     },
@@ -26,16 +26,9 @@ export default defineConfigWithTheme({
       dark: 'dracula',
     },
     anchor: {
-      permalink: undefined,
+      level: [2, 3],
     },
     config(md) {
-      md.use(anchor, {
-        permalink: anchor.permalink.ariaHidden({
-          placement: 'before',
-        }),
-        permalinkSymbol: '#',
-        level: [1, 2, 3],
-      });
       md.use(MarkdownItContainer, 'abstract', {
         validate: function (params) {
           return !!params.trim().match(/^abstract\s+(.*)$/);
@@ -56,7 +49,46 @@ export default defineConfigWithTheme({
       });
     },
   },
-
+  ignoreDeadLinks: true,
+  themeConfig: {
+    logo: {
+      light: '/logo.svg',
+      dark: '/logo.svg',
+    },
+    nav: [
+      {
+        text: 'Godzilla Demo',
+        link: '/demo/',
+      },
+      {
+        text: 'Vitepress',
+        link: 'https://vitepress.dev/guide/what-is-vitepress',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+    ],
+    sidebar: sidebar,
+    versions: versions,
+    defaults: {
+      version: defaultVersion,
+      page: '/',
+    },
+    copyright: 'Jetstream Labs, LLC',
+    gitlabUrl: 'https://gitlab.com/zenphp/doczilla',
+    twitterUrl: 'https://twitter.com/secondmanveran',
+    search: {
+      provider: 'local', // local or meilisearch only
+      options: {
+        placeholder: 'Search ...',
+        host: process.env.SEARCH_HOST,
+        apiKey: process.env.SEARCH_KEY,
+        indexName: process.env.INDEX_NAME,
+      },
+    },
+  },
+  vite: {
+    ...viteConfig,
+  },
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.bunny.net' }],
     [
@@ -150,40 +182,4 @@ export default defineConfigWithTheme({
       },
     ],
   ],
-  ignoreDeadLinks: true,
-  themeConfig: {
-    logo: {
-      light: '/logo.svg',
-      dark: '/logo.svg',
-    },
-    nav: [
-      {
-        text: 'Vitepress',
-        link: 'https://vitepress.dev/guide/what-is-vitepress',
-        target: '_blank',
-        rel: 'noopener noreferrer',
-      },
-    ],
-    sidebar: sidebar,
-    versions: versions,
-    defaults: {
-      version: defaultVersion,
-      page: 'getting-started',
-    },
-    copyright: 'Jetstream Labs, LLC',
-    gitlabUrl: 'https://gitlab.com/zenphp/doczilla',
-    twitterUrl: 'https://twitter.com/secondmanveran',
-    search: {
-      provider: 'local', // local or meilisearch only
-      options: {
-        placeholder: 'Search ...',
-        host: process.env.SEARCH_HOST,
-        apiKey: process.env.SEARCH_KEY,
-        indexName: process.env.INDEX_NAME,
-      },
-    },
-  },
-  vite: {
-    ...viteConfig,
-  },
 });

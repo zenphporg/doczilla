@@ -363,23 +363,36 @@
   --color-surface-950: var(--color-stone-950);
 
   --shiki-color-background: theme("colors.gray.800");
-  --vp-c-text-2: theme("colors.surface.200");
-  --vp-c-text-1: theme("colors.surface.400");
-  --vp-c-bg-soft: theme("colors.gray.800");
-  --vp-c-divider: theme("colors.gray.700");
-  --vp-c-brand: theme("colors.primary.500");
-  --vp-code-tab-divider: theme("colors.neutral.700");
-  --vp-code-tab-text-color: theme("colors.gray.200");
-  --vp-code-tab-hover-text-color: theme("colors.gray.400");
-  --vp-code-tab-active-text-color: theme("colors.primary.500");
-  --vp-code-tab-active-bar-color: theme("colors.primary.500");
 
-  --tw-prose-body: theme("colors.surface.800");
-  --tw-prose-headings: theme("colors.surface.900");
-  --tw-prose-links: theme("colors.surface.700");
-  --tw-prose-invert-body: theme("colors.surface.400");
-  --tw-prose-invert-headings: theme("colors.surface.300");
-  --tw-prose-invert-links: theme("colors.surface.400");
+  --dz-body-color: lch(var(--color-surface-700));
+  --dz-body-background: lch(var(--color-white));
+  --dz-border-color: lch(var(--color-surface-300));
+  --dz-divider: lch(var(--color-surface-400));
+  --dz-heading-color: lch(var(--color-surface-900));
+  --dz-header-anchor-symbol: "#";
+  --dz-link-color: lch(var(--color-primary-600));
+  --dz-link-color-hover: lch(var(--color-primary-700));
+
+  --dz-code-color: lch(var(--color-info-600));
+  --dz-code-link-color: lch(var(--color-info-600));
+  --dz-code-link-color-hover: lch(var(--color-info-700));
+  --dz-code-bg: lch(var(--color-info-50));
+  --dz-code-block-divider-color: lch(var());
+  --dz-code-line-number-color: lch(var());
+
+  --dz-code-tab-divider: theme("colors.neutral.700");
+  --dz-code-tab-text-color: theme("colors.gray.200");
+  --dz-code-tab-hover-text-color: theme("colors.gray.400");
+  --dz-code-tab-active-text-color: theme("colors.primary.500");
+  --dz-code-tab-active-bar-color: theme("colors.primary.500");
+
+  --dz-table-row-bg: lch(var(--color-surface-100));
+  --dz-table-row-bg-odd: lch(var(--color-surface-200));
+  --dz-table-row-border: lch(var(--color-surface-400));
+  --dz-table-border: lch(var(--color-surface-400));
+  --dz-table-head-text: lch(var(--color-surface-200));
+  --dz-table-head-bg: lch(var(--color-surface-800));
+  --dz-table-data-text: lch(var(--color-surface-700));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -409,7 +422,28 @@ html {
 }
 html.dark {
   --shiki-color-background: theme("colors.gray.950");
-  --vp-code-tab-divider: theme("colors.gray.800");
+  --dz-code-tab-divider: theme("colors.gray.800");
+
+  --dz-body-color: lch(var(--color-surface-400));
+  --dz-body-background: lch(var(--color-surface-900), 0.5);
+  --dz-border-color: lch(var(--color-surface-700));
+  --dz-divider: lch(var(--color-surface-600));
+  --dz-heading-color: lch(var(--color-surface-100));
+  --dz-link-color-hover: lch(var(--color-primary-700));
+
+  --dz-code-color: lch(var(--color-info-500));
+  --dz-code-link-color: lch(var(--color-info-500));
+  --dz-code-link-color-hover: lch(var(--color-info-700));
+  --dz-code-bg: lch(var(--color-surface-700));
+  --dz-code-block-color: lch(var(--color-surface-300));
+
+  --dz-table-row-bg: lch(var(--color-surface-600));
+  --dz-table-row-bg-odd: lch(var(--color-surface-700));
+  --dz-table-row-border: lch(var(--color-surface-950));
+  --dz-table-border: lch(var(--color-surface-950));
+  --dz-table-head-text: lch(var(--color-surface-200));
+  --dz-table-head-bg: lch(var(--color-surface-950));
+  --dz-table-data-text: lch(var(--color-surface-300));
 
   --color-surface-50: var(--color-zinc-50);
   --color-surface-100: var(--color-zinc-100);
@@ -432,7 +466,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @apply m-0 w-full min-w-80 leading-6 text-base font-normal text-surface-800 bg-white dark:bg-surface-900/50 antialiased;
+  @apply m-0 w-full min-w-80 leading-6 text-base font-normal text-[--dz-body-color] bg-[--dz-body-background] antialiased;
 }
 
 [x-cloak] {
@@ -474,4 +508,16 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
+}
+
+.page-colors {
+  @apply bg-surface-50 dark:bg-surface-800 lg:border-l border-surface-200 dark:border-surface-700;
+}
+
+.header-colors {
+  @apply backdrop-blur bg-white/80 dark:bg-surface-900/80;
+}
+
+.sidebar-colors {
+  @apply bg-surface-200 dark:bg-surface-950;
 }

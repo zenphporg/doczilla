@@ -23,12 +23,11 @@ const shouldShowPrevNext = computed(() => {
 });
 </script>
 <template>
-  <div
-    class="grid grid-cols-noline xl:grid-cols-outline grid-rows-content lg:border-l border-surface-200 dark:border-surface-700">
-    <div class="z-10 col-start-1 col-end-2 row-start-1 row-end-2 px-10 py-10 prose max-w-none dark:prose-invert">
+  <div class="grid grid-cols-noline xl:grid-cols-outline grid-rows-content">
+    <div class="z-10 col-start-1 col-end-2 row-start-1 row-end-2 px-10 py-10 content max-w-none">
       <Content />
     </div>
-    <div class="col-start-2 col-end-3 row-start-1 row-end-3 px-8">
+    <div class="col-start-2 col-end-3 row-start-1 row-end-3">
       <template v-if="shouldShowOutline">
         <AsideOutline />
       </template>

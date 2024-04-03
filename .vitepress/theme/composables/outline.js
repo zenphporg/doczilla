@@ -1,13 +1,13 @@
 import { throttleAndDebounce } from '@/support/utils.js';
 
-const PAGE_OFFSET = 40;
+const PAGE_OFFSET = 65;
 
 export function getHeaders(range = [1, 6]) {
   if (typeof document === 'undefined') {
     return [];
   }
 
-  const headers = [...document.querySelectorAll('.prose h2,h3,h4,h5,h6')]
+  const headers = [...document.querySelectorAll('.content h2,h3,h4,h5,h6')]
     .filter((el) => el.id && el.hasChildNodes())
     .map((el) => {
       const level = Number(el.tagName[1]);
@@ -99,7 +99,7 @@ export function useActiveAnchor(container) {
 
   function setActiveLink() {
     const links = [].slice.call(container.value.querySelectorAll('.outline-link'));
-    const anchors = [].slice.call(document.querySelectorAll('.prose .header-anchor')).filter((anchor) => {
+    const anchors = [].slice.call(document.querySelectorAll('.content .header-anchor')).filter((anchor) => {
       return links.some((link) => {
         return link.hash === anchor.hash && anchor.offsetParent !== null;
       });

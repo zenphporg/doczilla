@@ -104,23 +104,24 @@ function setDotMenuOpen(value) {
           <Search />
         </ClientOnly>
 
-        <div class="items-center ml-auto md:flex md:divide-x md:divide-surface-200 md:dark:divide-surface-700">
-          <div v-if="shouldShowNavItems" class="items-center hidden gap-12 px-6 md:flex">
+        <div class="items-center ml-auto xl:flex xl:divide-x xl:divide-surface-200 xl:dark:divide-surface-700">
+          <div v-if="shouldShowNavItems" class="items-center hidden gap-12 px-6 xl:flex">
             <a
               v-for="{ text, link, target, rel } in navItems"
               :href="link"
               :target="[target ? target : '_self']"
               :rel="[rel ? rel : 'related']"
-              class="text-sm font-medium transition-colors duration-500 text-surface-600 dark:text-surface-400 hover:text-primary-500 dark:hover:text-primary-500">
+              class="text-sm font-medium transition-colors duration-500 text-surface-600 dark:text-surface-400 hover:text-primary-500 dark:hover:text-primary-500"
+              :class="{ 'external-link-icon': target === '_blank' }">
               {{ text }}
             </a>
           </div>
 
           <div class="flex items-center gap-6 pl-6">
             <VersionPicker v-if="shouldShowVersionPicker" />
-            <GitHubLink v-if="shouldShowGitHubLink" class="hidden md:block" />
-            <GitlabLink v-if="shouldShowGitlabLink" class="hidden md:block" />
-            <TwitterLink v-if="shouldShowTwitterLink" class="hidden md:block" />
+            <GitHubLink v-if="shouldShowGitHubLink" class="hidden xl:block" />
+            <GitlabLink v-if="shouldShowGitlabLink" class="hidden xl:block" />
+            <TwitterLink v-if="shouldShowTwitterLink" class="hidden xl:block" />
             <ThemeSwitcher />
           </div>
         </div>
@@ -129,7 +130,7 @@ function setDotMenuOpen(value) {
           <button
             @click="setDotMenuOpen(true)"
             type="button"
-            class="flex items-center flex-shrink-0 text-surface-600 md:hidden dark:text-surface-400">
+            class="flex items-center flex-shrink-0 text-surface-600 xl:hidden dark:text-surface-400">
             <span class="sr-only">More</span>
             <i class="icon-[heroicons--ellipsis-vertical] w-6 h-6" />
           </button>
@@ -141,7 +142,7 @@ function setDotMenuOpen(value) {
               <div class="flex justify-end p-6">
                 <DialogPanel
                   class="w-auto p-8 space-y-4 bg-white divide-y rounded-lg shadow divide-surface-200 dark:bg-surface-900 dark:divide-surface-600">
-                  <div v-if="shouldShowNavItems" class="flex flex-col gap-4 lg:hidden">
+                  <div v-if="shouldShowNavItems" class="flex flex-col gap-4 xl:hidden">
                     <HeaderLink v-if="shouldShowNavItems" v-for="item in navItems" :item="item" />
                   </div>
 

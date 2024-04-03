@@ -1,5 +1,4 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
-import typography from '@tailwindcss/typography';
 import { addDynamicIconSelectors } from '@iconify/tailwind';
 import { defaultColors } from './bin/defaultColors.js';
 
@@ -134,5 +133,5 @@ export default {
     },
   },
   safelist: ['table-of-contents'],
-  plugins: [typography, addDynamicIconSelectors()],
+  plugins: [addDynamicIconSelectors()],
 };

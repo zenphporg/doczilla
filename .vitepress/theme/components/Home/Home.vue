@@ -3,10 +3,8 @@ import Header from '@/components/Home/Header.vue';
 import Card from '@/components/Home/Card.vue';
 
 const { theme } = useData();
-const isDark = useDark();
 
 const version = theme.value.defaults?.version;
-const page = theme.value.defaults?.page;
 const gitlab = theme.value.gitlabUrl;
 const company = theme.value.copyright;
 
@@ -32,7 +30,7 @@ const year = date.getFullYear();
         </p>
         <div class="flex items-center pb-8 mt-12 gap-x-6">
           <a
-            :href="`/${version}/${page}`"
+            :href="`/${version}/`"
             class="px-5 py-3 text-lg transition-all border rounded-full shadow group border-primary-500/80 duration-400 bg-gradient-to-br from-warning-800 to-primary-300 hover:to-primary-500 hover:shadow-md shadow-black/60 hover:shadow-black/60">
             <span
               class="inline-block font-medium text-transparent uppercase bg-gradient-to-br from-surface-700 to-surface-950 bg-clip-text">
