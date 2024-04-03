@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.0.3](https://gitlab.com/zenphp/doczilla/compare/v1.0.2...v1.0.3) (2024-04-03)
+
+
+### Code Refactoring
+
+* remove typography plugin new css ([513e82a](https://gitlab.com/zenphp/doczilla/commit/513e82a8dd4d0b6f2abdeb3b88bf67a931f91182))
+
 ## [1.0.2](https://gitlab.com/zenphp/doczilla/compare/v1.0.1...v1.0.2) (2024-04-01)
 
 
