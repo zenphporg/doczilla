@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.0.7](https://gitlab.com/zenphp/doczilla/compare/v1.0.6...v1.0.7) (2024-05-08)
+
+
+### Bug Fixes
+
+* updates meilisearch to prevent flash ([4e33a94](https://gitlab.com/zenphp/doczilla/commit/4e33a94058df9a8d83fa95aadfc644437d67f626))
+
 ## [1.0.6](https://gitlab.com/zenphp/doczilla/compare/v1.0.5...v1.0.6) (2024-05-08)
 
 
