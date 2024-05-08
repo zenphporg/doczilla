@@ -5,7 +5,7 @@ import { versions } from './theme/data/versions.js';
 import { sidebar } from './theme/data/sidebar.js';
 
 const defaultVersion =
-  versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : '1.0';
+  versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : 'main';
 
 import viteConfig from '../vite.config.js';
 
@@ -22,8 +22,8 @@ export default defineConfigWithTheme({
       lazyLoading: true,
     },
     theme: {
-      light: 'dracula',
-      dark: 'dracula',
+      light: 'aurora-x',
+      dark: 'aurora-x',
     },
     anchor: {
       level: [2, 3],
@@ -42,7 +42,6 @@ export default defineConfigWithTheme({
 
             return '<div class="custom-block abstract">\n' + `  <p class="custom-block-title">${title}</p>\n`;
           } else {
-            // closing tag
             return '</div>\n';
           }
         },

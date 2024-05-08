@@ -7,7 +7,7 @@ import { defaultColors } from './bin/defaultColors.js';
  */
 export default {
   content: ['./.vitepress/theme/**/*.{vue,js,ts,jsx,tsx}', './src/**/*.{md,svg}'],
-  darkMode: 'class',
+  darkMode: 'selector',
   theme: {
     colors: defaultColors,
     extend: {

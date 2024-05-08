@@ -44,7 +44,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ['meilisearch'],
+    exclude: ['meilisearch', 'crypto'],
   },
   server: {
     host: 'localhost',

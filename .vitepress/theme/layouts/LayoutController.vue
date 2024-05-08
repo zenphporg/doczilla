@@ -1,6 +1,7 @@
 <script setup>
 import DocLayout from '@/components/Doc/Layout.vue';
 import HomeLayout from '@/components/Home/Layout.vue';
+import MaintenanceLayout from '@/components/Maintenance/Layout.vue';
 //import PageLayout from '@/components/Page/Layout.vue';
 
 const { frontmatter } = useData();
@@ -9,6 +10,8 @@ const LayoutComponent = computed(() => {
   switch (frontmatter.value.layout) {
     case 'home':
       return HomeLayout;
+    case 'maintenance':
+      return MaintenanceLayout;
     // case 'page':
     //   return PageLayout;
     default:

@@ -421,7 +421,7 @@ html {
   scroll-behavior: smooth;
 }
 html.dark {
-  --shiki-color-background: theme("colors.gray.950");
+  --shiki-color-background: rgb(7 9 15);
   --dz-code-tab-divider: theme("colors.gray.800");
 
   --dz-body-color: lch(var(--color-surface-400));
