@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.0.6](https://gitlab.com/zenphp/doczilla/compare/v1.0.5...v1.0.6) (2024-05-08)
+
+
+### Bug Fixes
+
+* missing search type key in config ([bf486cc](https://gitlab.com/zenphp/doczilla/commit/bf486cc8a6335807b21a74398baaf65951e9b11b))
+
 ## [1.0.5](https://gitlab.com/zenphp/doczilla/compare/v1.0.4...v1.0.5) (2024-05-08)
 
 
