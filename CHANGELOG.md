@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.0.4](https://gitlab.com/zenphp/doczilla/compare/v1.0.3...v1.0.4) (2024-05-08)
+
+
+### Code Refactoring
+
+* add elements from live production tests ([503cd12](https://gitlab.com/zenphp/doczilla/commit/503cd123248044e03636f08f39db836893a85e7f))
+
 ## [1.0.3](https://gitlab.com/zenphp/doczilla/compare/v1.0.2...v1.0.3) (2024-04-03)
 
 
