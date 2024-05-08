@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.0.5](https://gitlab.com/zenphp/doczilla/compare/v1.0.4...v1.0.5) (2024-05-08)
+
+
+### Bug Fixes
+
+* un-ignore maintenance.md ([aca4f74](https://gitlab.com/zenphp/doczilla/commit/aca4f7438085f48c7f255b2b2acee324baf576e6))
+
 ## [1.0.4](https://gitlab.com/zenphp/doczilla/compare/v1.0.3...v1.0.4) (2024-05-08)
 
 
