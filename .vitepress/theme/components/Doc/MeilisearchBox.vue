@@ -112,10 +112,10 @@ const onSelect = (item) => {
         leave="ease-in duration-200"
         leave-from="opacity-100"
         leave-to="opacity-0">
-        <div class="fixed inset-0 z-30 transition-opacity bg-surface-400/50 dark:bg-surface-600/50 backdrop-blur" />
+        <div class="fixed inset-0 z-30 backdrop-blur transition-opacity bg-surface-400/50 dark:bg-surface-600/50" />
       </TransitionChild>
 
-      <div class="fixed inset-0 z-40 w-screen p-4 overflow-y-auto sm:p-6 md:p-20">
+      <div class="overflow-y-auto fixed inset-0 z-40 p-4 w-screen sm:p-6 md:p-20">
         <TransitionChild
           as="template"
           enter="ease-out duration-300"
@@ -125,7 +125,7 @@ const onSelect = (item) => {
           leave-from="opacity-100 scale-100"
           leave-to="opacity-0 scale-95">
           <DialogPanel
-            class="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y rounded-md shadow-2xl divide-surface-100 dark:bg-surface-950 dark:divide-surface-600 ring-1 ring-black ring-opacity-5">
+            class="overflow-hidden mx-auto max-w-xl bg-white rounded-md divide-y ring-1 ring-black ring-opacity-5 shadow-2xl transition-all transform divide-surface-100 dark:bg-surface-950 dark:divide-surface-600">
             <Combobox @update:modelValue="onSelect">
               <div class="relative">
                 <i
@@ -140,13 +140,13 @@ const onSelect = (item) => {
               <ComboboxOptions
                 v-if="filteredResults.length > 0"
                 static
-                class="p-4 pb-2 space-y-4 overflow-y-auto max-h-80 transform-gpu scroll-py-10 scroll-pb-2">
+                class="overflow-y-auto p-4 pb-2 space-y-4 max-h-80 transform-gpu scroll-py-10 scroll-pb-2">
                 <template v-for="(group, index) in filteredResults" :key="index">
                   <li v-for="(categoryGroup, catIndex) in group.categories" :key="catIndex">
                     <h2 class="text-sm font-semibold text-primary-600">
                       {{ categoryGroup.category }}
                     </h2>
-                    <ul class="mt-2 -mx-4 text-sm text-surface-700">
+                    <ul class="-mx-4 mt-2 text-sm text-surface-700">
                       <ComboboxOption
                         v-for="(item, itemIndex) in categoryGroup.items"
                         :key="itemIndex"
@@ -183,7 +183,7 @@ const onSelect = (item) => {
                               <span>v{{ item.version }}</span>
                             </div>
                           </div>
-                          <div class="flex items-center justify-end flex-shrink-0">
+                          <div class="flex flex-shrink-0 justify-end items-center">
                             <svg :class="[active ? 'block' : 'hidden']" width="20" height="20" viewBox="0 0 20 20">
                               <g
                                 stroke="currentColor"
@@ -204,7 +204,7 @@ const onSelect = (item) => {
                 </template>
               </ComboboxOptions>
 
-              <div v-if="rawQuery === '?'" class="px-6 text-sm text-center py-14 sm:px-14">
+              <div v-if="rawQuery === '?'" class="px-6 py-14 text-sm text-center sm:px-14">
                 <i
                   class="icon-[heroicons--lifebuoy] w-10 h-10 mx-auto text-surface-600 dark:text-surface-400"
                   aria-hidden="true" />
@@ -215,13 +215,8 @@ const onSelect = (item) => {
               </div>
 
               <div
-                v-if="
-                  query !== '' &&
-                  //query.length > minLength &&
-                  rawQuery !== '?' &&
-                  filteredResults.length === 0
-                "
-                class="px-6 text-sm text-center py-14 sm:px-14">
+                v-if="query !== '' && query.length > minLength && rawQuery !== '?' && filteredResults.length === 0"
+                class="px-6 py-14 text-sm text-center sm:px-14">
                 <i
                   class="icon-[heroicons--exclamation-triangle] w-10 h-10 mx-auto text-surface-600 dark:text-surface-400"
                   aria-hidden="true" />
@@ -230,9 +225,9 @@ const onSelect = (item) => {
               </div>
 
               <div
-                class="flex w-full items-center text-gray-500/80 bg-surface-50 dark:bg-surface-800 dark:text-surface-400 px-4 py-2.5 text-xs">
-                <div class="flex items-center justify-between w-full">
-                  <div class="flex items-center justify-start">
+                class="flex items-center px-4 py-2.5 w-full text-xs text-gray-500/80 bg-surface-50 dark:bg-surface-800 dark:text-surface-400">
+                <div class="flex justify-between items-center w-full">
+                  <div class="flex justify-start items-center">
                     <kbd
                       class="kbd flex items-center text-gray-500/60 dark:text-surface-400 justify-center mr-1 p-[3px] rounded-[3px]">
                       <svg width="15" height="15" viewBox="0 0 24 24" aria-label="Enter key">
@@ -278,7 +273,7 @@ const onSelect = (item) => {
                     </kbd>
                     to close
                   </div>
-                  <div class="flex items-center justify-end">
+                  <div class="flex justify-end items-center">
                     powered by
                     <svg
                       width="110"
