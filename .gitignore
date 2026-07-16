@@ -8,3 +8,12 @@
 bun.lock
 /test-results
 /playwright-report
+
+# Generated from the docs pulled in by pull:docs — rebuilt fresh on every deploy.
+/.vitepress/theme/data/versions.ts
+/.vitepress/theme/data/sidebar.ts
+/.vitepress/theme/data/search.json
+
+# Claude Code working notes — not part of the package.
+/CLAUDE.md
+/.claude

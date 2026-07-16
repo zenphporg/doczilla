@@ -46,11 +46,20 @@ const commitAnalyzerOptions = {
 
 const releaseNotesGeneratorOptions = {
   writerOpts: {
+    /**
+     * Returns a NEW commit — never mutates the argument.
+     *
+     * conventional-changelog-writer >= 8 hands `transform` a Proxy whose `set` trap
+     * throws `Cannot modify immutable object.`, so the older mutate-and-return-`commit`
+     * style fails at release time. Build the changed fields locally and spread.
+     */
     transform: (commit: Commit, context: WriterContext) => {
       const issues: string[] = [];
 
-      // Honest about the miss: an unrecognised type maps to undefined, which is what
-      // makes conventional-changelog drop the commit from the notes entirely.
+      // Maps the commit type to its notes heading. A type not listed here (e.g. `build`)
+      // becomes undefined, and the writer then renders it in an UNTITLED group at the top
+      // of the release notes — it is not dropped. Keep this in sync with the commitlint
+      // type-enum in package.json, or stray types surface with no heading.
       const types: Record<string, string | undefined> = {
         breaking: 'Breaking',
         feat: 'Features',
@@ -64,25 +73,24 @@ const releaseNotesGeneratorOptions = {
         test: 'Code Testing',
       };
 
-      commit.type = commit.type ? types[commit.type] : undefined;
+      const type = commit.type ? types[commit.type] : undefined;
+      const shortHash = typeof commit.hash === 'string' ? commit.hash.substring(0, 7) : commit.shortHash;
 
-      if (typeof commit.hash === 'string') {
-        commit.shortHash = commit.hash.substring(0, 7);
-      }
+      let subject = commit.subject;
 
-      if (typeof commit.subject === 'string') {
+      if (typeof subject === 'string') {
         let url = context.repository ? `${context.host}/${context.owner}/${context.repository}` : context.repoUrl;
         if (url) {
           url = `${url}/issues/`;
           // Issue URLs.
-          commit.subject = commit.subject.replace(/#([0-9]+)/g, (_, issue) => {
+          subject = subject.replace(/#([0-9]+)/g, (_, issue) => {
             issues.push(issue);
             return `[#${issue}](${url}${issue})`;
           });
         }
         if (context.host) {
           // User URLs.
-          commit.subject = commit.subject.replace(/\B@([a-z0-9](?:-?[a-z0-9/]){0,38})/g, (_, username) => {
+          subject = subject.replace(/\B@([a-z0-9](?:-?[a-z0-9/]){0,38})/g, (_, username) => {
             if (username.includes('/')) {
               return `@${username}`;
             }
@@ -93,15 +101,9 @@ const releaseNotesGeneratorOptions = {
       }
 
       // remove references that already appear in the subject
-      commit.references = commit.references.filter((reference) => {
-        if (issues.indexOf(reference.issue) === -1) {
-          return true;
-        }
+      const references = commit.references.filter((reference) => issues.indexOf(reference.issue) === -1);
 
-        return false;
-      });
-
-      return commit;
+      return { ...commit, type, shortHash, subject, references };
     },
   },
 };
