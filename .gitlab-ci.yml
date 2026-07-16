@@ -3,7 +3,10 @@ stages:
 
 release:
   stage: release
-  image: node:21.7.1
+  # Node 25 everywhere: local, the deploy host, and here. The previous node:21.7.1 did not
+  # satisfy semantic-release@25 (`^22.14.0 || >= 24.10.0`) and only worked because npm
+  # treats EBADENGINE as a warning. `engines` in package.json pins the same floor.
+  image: node:25
   before_script:
     - npm install
   script:

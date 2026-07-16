@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import path from 'path';
-import siteConfig from '../../.vitepress/config.js';
+import siteConfig from '../../.vitepress/config.ts';
 import { generateVersions } from './versionBuilder.ts';
 import { generateSidebar } from './sidebarBuilder.ts';
 import { generateIndex } from './searchBuilder.ts';

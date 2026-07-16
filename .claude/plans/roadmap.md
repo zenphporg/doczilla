@@ -21,9 +21,44 @@ Update this section as work lands — it is the first thing to read when picking
   - [x] `outline.ts` — added `tests/e2e/outline.spec.js` alongside it; the smoke suite never scrolls, so the composable had zero coverage. Mutation-tested.
   - [x] **All 38 components converted.** 34 got `lang="ts"`; 4 are template-only. `.vitepress/env.d.ts` declares `__VP_LOCAL_SEARCH__` and `navigator.userAgentData`.
   - [x] **Bare `useData()` swept** — 15 files typed; `LayoutController` left bare (destructures only `frontmatter`). Surfaced 10 hidden errors, incl. the `!= false` link guards below.
-  - [x] **`bin/` → TypeScript** — 10 files, run via Node native type stripping. `engines` pins `node >=22.18`; deploy host confirmed 25.x. Imports must name `.ts` (stripping doesn't rewrite specifiers) → `allowImportingTsExtensions`. `defaultColors.js` stays `.js` (PostCSS loads it, not node). Generators verified byte-identical output (131 sections) before/after.
+  - [x] **`bin/` → TypeScript** — 10 files, run via Node native type stripping. Deploy host confirmed 25.x. Imports must name `.ts` (stripping doesn't rewrite specifiers) → `allowImportingTsExtensions`. Generators verified byte-identical output (131 sections) before/after. (`defaultColors.js` was left as `.js` here, then deleted outright in 2.2.)
   - [x] `tests/e2e/sidebar.spec.js` added and mutation-tested — `Sidebar.vue`'s union narrowing was the riskiest rewrite and had no coverage.
-- [ ] **2.2 Tailwind v4.** ← next. Surveyed 2026-07-16; plan below.
+  - [x] **The last `.js` in `.vitepress/` converted** — `config.ts`, `theme/index.ts` (now `satisfies Theme`),
+        `theme/support/{sidebar,utils}.ts`. `.vitepress/` is 100% TypeScript. Typechecking `config` for the
+        first time surfaced 4 errors that `checkJs: false` had been hiding; added `@types/markdown-it-container`.
+  - [x] **Generators now emit `.ts`** — `versions.ts` (`Version[]`) and `sidebar.ts`
+        (`Record<string, SidebarEntry[]>`) are annotated, so `typecheck` fails if a generator writes a shape
+        the theme rejects. Verified by planting a bad key and watching it fail. Generated files import types
+        relatively (`../types`), not via `@/` — they are loaded by node, Vite _and_ VitePress's config loader,
+        and the alias resolves in only some of those.
+  - [x] **Root configs + tests converted** — `vite.config.ts`, `playwright.config.ts`, `server.ts`, and all
+        four files under `tests/e2e/`. The specs were never typechecked before (tsconfig globbed
+        `tests/**/*.ts` while they were `.js`); converting them surfaced 5 errors, one real
+        (`offsetTop` on `Element`). Added `@types/express`. `server.ts` verified to actually boot and listen
+        on 3333 — **the deploy host's start command must become `node server.ts`.**
+  - [x] **Fixed lint-staged** — its glob was `*.{js,json,md}`, so after the migration the pre-commit
+        Prettier hook would never fire on a `.ts`/`.vue`/`.css`-only change. Now `*.{js,ts,vue,css,json,md}`.
+  - [x] **`release.config.ts`** — the repo is now 100% TypeScript. I had claimed this file _must_ stay `.js`
+        and wrote that into the docs; it was wrong, asserted from memory without checking. cosmiconfig 9.0.2
+        lists `release.config.ts` in its default search places and ships a `.ts` loader that transpiles via
+        the `typescript` package. Verified by loading it through cosmiconfig exactly as
+        `semantic-release/lib/get-config.js` does, and exercising `transform` — identical output
+        (`feat`→Features, short hash, issue links, refs filtered, unknown type→undefined/dropped).
+        Typed with semantic-release's own `Options` (it ships `index.d.ts`) via `satisfies`.
+  - [x] **Node 25 standardised across local, CI and the deploy host** — `engines: >=25`, `.gitlab-ci.yml`
+        `image: node:25`. This fixed a **pre-existing** bug, not one from this work: `semantic-release@25`
+        declares `^22.14.0 || >= 24.10.0`, which `node:21.7.1` never satisfied — the release job had been
+        running on an unsupported Node, surviving only because npm treats `EBADENGINE` as a warning.
+        Verified no installed package excludes node 25.
+- [x] **2.2 Tailwind v4 — done.** 3.4.19 → 4.3.3. Config is now pure CSS: `tailwind.config.js` and
+      `bin/defaultColors.js` deleted, PostCSS reduced to `@tailwindcss/postcss` (autoprefixer, postcss-import
+      and `tailwindcss/nesting` removed — v4 bundles all three), `@iconify/tailwind` → `@iconify/tailwind4`.
+      base.css 523 → 160 lines. Verified: build clean, typecheck clean, 8 e2e pass, no console errors, and
+      both modes render correctly (surface = stone in light / zinc in dark, confirmed at runtime).
+      Then consolidated: `base/components/utilities.css` inlined into `css/theme.css` as `@layer` blocks and
+      deleted — one stylesheet, 913 lines. Emitted CSS byte-identical (116,487 b) before and after, so it is
+      a pure refactor. Layer order (`theme, base, components, utilities`) is load-bearing: it is what lets
+      `html.dark` in `@layer base` beat the `@theme` palette on `:root`.
 - [ ] **2.5 Real scraper.**
 - [ ] **2.6 VitePress canary job.**
 
@@ -65,10 +100,46 @@ Also: `darkMode: 'selector'` → `@custom-variant dark`; `theme.css`'s three `@i
 `@import "tailwindcss"`; PostCSS `tailwindcss` + `tailwindcss/nesting` + `autoprefixer` → `@tailwindcss/postcss`
 (v4 bundles nesting and prefixing); `content` globs → auto-detection or `@source`.
 
-**Verification gap to close first.** The e2e suite asserts structure and console cleanliness, not styling —
-it would stay green through a total visual regression. Add a computed-style assertion (resolve
-`--color-primary-500` and a `bg-surface-*` in both light and dark) _before_ migrating, so there is a real
-before/after signal.
+**What actually broke, and how it was caught.** Every one of these built green — none error:
+
+| v3                             | v4                                  | Symptom if missed                                                               |
+| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------- |
+| `bg-[--x]` (15 sites)          | `bg-(--x)`                          | compiled to literal `color: --dz-link-color`; every link/table/code colour dead |
+| `ring-opacity-5` (3)           | `ring-black/5`                      | emitted nothing → ring painted solid black                                      |
+| `@media screen(md/sm)` (2)     | `(width >= theme(--breakpoint-md))` | invalid query, never matched                                                    |
+| `shadow-sm` (3)                | `shadow-xs`                         | v4 rescaled; shadows grew                                                       |
+| `outline-none` (8)             | `outline-hidden`                    | lost the transparent-outline forced-colors behaviour                            |
+| `@apply x !important` (3)      | `@apply x!`                         | build error                                                                     |
+| `blur-0` (1)                   | `blur-none`                         | build error                                                                     |
+| `lch(var(--x))` in `.vue` (15) | `var(--x)` / `color-mix(…)`         | **destroyed the homepage hero** — see below                                     |
+
+Only the last two failed the build. The rest were found by grepping `dist/assets/style.*.css` for what was
+actually emitted. **A green build proves almost nothing here.**
+
+**The miss worth remembering.** The colour sweep grepped `lch(` in `.vitepress/theme/css/` only, and the
+roadmap dutifully recorded "38 wrappers in base.css" as if that were the whole surface. It wasn't: 15 more
+lived in `.vue` files — `Home.vue` and `Logo.vue` — inside Tailwind arbitrary values
+(`drop-shadow-[0_20px_20px_lch(var(--color-black)/.80)]`) and inline SVG `stop-color` styles. Once
+`--color-*` held real colours, every one became `lch(oklch(…))`, which killed all four SVG gradient `<defs>`
+on the homepage: the hero card rendered as solid black. Build, typecheck, 8 e2e tests and console were all
+green throughout; the user found it by looking at the page. **Grep the whole theme — `.vue`, `.css` and
+`src/**/*.md` (it's a `@source`) — not one directory, and open the pages afterwards.**
+
+A full sweep of all 29 routes × light/dark now passes: no console errors, no gradient stop resolving to
+black, no missing `<defs>`, all three layouts (home/doc/maintenance) plus 404 correct. The dev server emits
+a MIME error on unknown routes from its SPA fallback; it does not reproduce under `bun run preview`.
+
+Not broken, despite the upgrade guide implying otherwise: `rounded`, bare `shadow`, `flex-shrink-0`,
+`bg-gradient-to-*`, `from-<n>%` — v4 keeps them as aliases. Confirm against the built CSS, not the guide;
+and beware that variant-only utilities (`focus:outline-none`) and combined selectors
+(`.flex-shrink-0,.shrink-0{…}`) make naive greps report false negatives.
+
+**Left as a deliberate behaviour change — needs a human eye.** `--dz-body-background` in `html.dark` was
+`lch(var(--color-surface-900), 0.5)`. That is invalid CSS (a comma before the alpha; `lch()` wants `/ 0.5`),
+so in v3 the dark body background was silently broken. It is now
+`color-mix(in oklab, var(--color-surface-900) 50%, transparent)` — i.e. the alpha the author clearly
+intended, applied for the first time. Dark mode therefore does not look identical to v3 here. That is a fix,
+but it is a visible one.
 
 ### Found during 2.4 — not yet fixed
 
@@ -77,6 +148,11 @@ Deliberately left alone to avoid behaviour changes mid-conversion. Each is a rea
 - **`sidebarBuilder.ts` never prefixes a bare top-level link.** It only rewrites `link` on nested `items`,
   so a `nav.json` entry without `items` reaches the theme with its raw, unprefixed link — a broken href.
   The theme handles the shape; the generator doesn't. Fix alongside 2.5.
+- **The bootstrap knot is now load-bearing, and sharper.** `config.ts` imports `versions.ts`/`sidebar.ts` at
+  module load; `sidebarBuilder`/`runner`/`meiliBuilder` import `config.ts`. Deleting the generated data files
+  makes `build:sidebar` fail with module-not-found _before_ it can regenerate them — recover with a stub, or
+  run `build:versions` first (it imports no config). Breaking this cycle properly belongs with 2.5: the
+  generators should read `srcDir`/`cleanUrls` from a small standalone module rather than the whole config.
 - **A missing `SEARCH_HOST` skips index generation entirely.** With `provider: meilisearch` and no
   `SEARCH_HOST`/`ADMIN_KEY`, `runner.ts` never calls `generateIndex`, so `search.json` is not written at
   all — worse than the documented "written to disk but not pushed". Part of the non-fatal-failures item.

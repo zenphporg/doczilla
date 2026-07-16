@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { watchConsole } from './support/console.js';
+import { watchConsole } from './support/console';
 
 // Covers Doc/Sidebar.vue. Its entries are a union — a group with `items`, or a bare
 // link — and the two branches build `link` differently (nested items get withBase()

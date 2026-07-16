@@ -8,7 +8,7 @@ const toggleDark = useToggle(isDark);
   <button
     type="button"
     @click="toggleDark()"
-    class="rounded-lg p-2.5 text-sm text-surface-500 transition-colors duration-500 hover:text-primary-500 focus:outline-none focus:ring-0 dark:text-surface-400 dark:hover:text-primary-500"
+    class="rounded-lg p-2.5 text-sm text-surface-500 transition-colors duration-500 hover:text-primary-500 focus:outline-hidden focus:ring-0 dark:text-surface-400 dark:hover:text-primary-500"
     aria-label="Theme Switcher">
     <svg v-if="isDark" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
       <path

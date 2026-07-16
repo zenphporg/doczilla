@@ -27,7 +27,7 @@ onMounted(() => {
 <template>
   <div class="relative pointer-events-auto w-60">
     <button
-      class="flex items-center w-full py-2 pl-3 pr-4 text-sm leading-6 transition-colors duration-500 rounded-full shadow-sm bg-surface-200 text-surface-700 focus:outline-none dark:text-surface-300 hover:bg-surface-100 dark:bg-black dark:hover:bg-surface-700">
+      class="flex items-center w-full py-2 pl-3 pr-4 text-sm leading-6 transition-colors duration-500 rounded-full shadow-xs bg-surface-200 text-surface-700 focus:outline-hidden dark:text-surface-300 hover:bg-surface-100 dark:bg-black dark:hover:bg-surface-700">
       <i class="icon-[heroicons--magnifying-glass] flex-none w-4 h-4 mr-3" />
       <span>{{ buttonText }}</span>
       <kbd class="flex-none pl-3 ml-auto font-sans text-xs font-semibold">

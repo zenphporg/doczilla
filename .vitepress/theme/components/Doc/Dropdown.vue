@@ -78,7 +78,7 @@ const alignmentClasses = computed(() => {
         :class="[widthClass, alignmentClasses]"
         style="display: none"
         @click="open = false">
-        <div class="ring-1 ring-black ring-opacity-5" :class="contentClasses">
+        <div class="ring-1 ring-black/5" :class="contentClasses">
           <slot name="content" />
         </div>
       </div>

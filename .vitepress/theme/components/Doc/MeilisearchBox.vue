@@ -135,7 +135,7 @@ const onSelect = (item: SearchRecord) => {
           leave-from="opacity-100 scale-100"
           leave-to="opacity-0 scale-95">
           <DialogPanel
-            class="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y rounded-md shadow-2xl ring-1 ring-black ring-opacity-5 divide-surface-100 dark:bg-surface-950 dark:divide-surface-600">
+            class="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y rounded-md shadow-2xl ring-1 ring-black/5 divide-surface-100 dark:bg-surface-950 dark:divide-surface-600">
             <Combobox @update:modelValue="onSelect">
               <div class="relative">
                 <i

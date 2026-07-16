@@ -1,7 +1,7 @@
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import { isActive } from './outline';
-import { getFlatSideBarLinks } from '@/support/sidebar.js';
+import { getFlatSideBarLinks } from '@/support/sidebar';
 import type { SidebarItem, ThemeConfig } from '@/types';
 
 export function usePrevNext() {

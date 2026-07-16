@@ -20,7 +20,7 @@ const writeFile = promisify(fs.writeFile);
 // File and directory paths
 const srcPath = path.join(process.cwd(), 'src');
 const outputFilePath = path.join(process.cwd(), '.vitepress/theme/data/search.json');
-const configFilePath = path.join(process.cwd(), '.vitepress/config.js');
+const configFilePath = path.join(process.cwd(), '.vitepress/config.ts');
 
 // Helper functions
 const isMarkdownFile = (file: string) => file.endsWith('.md');

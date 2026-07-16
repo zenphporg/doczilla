@@ -24,7 +24,7 @@ onUnmounted(() => {
     <button
       v-show="isVisible"
       type="button"
-      class="fixed bottom-0 right-0 z-50 flex items-center w-10 h-10 mb-5 mr-10 text-white rounded-full shadow-xl bg-primary-500 focus:bg-primary-600 focus:outline-none"
+      class="fixed bottom-0 right-0 z-50 flex items-center w-10 h-10 mb-5 mr-10 text-white rounded-full shadow-xl bg-primary-500 focus:bg-primary-600 focus:outline-hidden"
       @click.prevent="backToTop">
       <i class="icon-[heroicons--chevron-up-solid] w-6 h-6 mx-auto" />
     </button>

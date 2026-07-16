@@ -20,7 +20,7 @@ const year = date.getFullYear();
     <div class="grid grid-cols-1 mt-10 lg:grid-cols-2 lg:mt-20">
       <div>
         <img
-          class="w-[467px] md:w-[480px] lg:w-full drop-shadow-[0_20px_20px_lch(var(--color-black)/.80)] dark:drop-shadow-[0_20px_20px_lch(var(--color-amber-500)/.50)]"
+          class="w-[467px] md:w-[480px] lg:w-full drop-shadow-[0_20px_20px_color-mix(in_oklab,var(--color-black)_80%,transparent)] dark:drop-shadow-[0_20px_20px_color-mix(in_oklab,var(--color-amber-500)_50%,transparent)]"
           src="/logo.svg"
           :alt="company" />
         <h1 class="mt-10 text-4xl font-medium tracking-tight text-surface-800 dark:text-surface-200 sm:text-6xl">
@@ -51,12 +51,12 @@ const year = date.getFullYear();
       <div>
         <div class="flex items-start justify-center h-full mt-16 lg:mt-10 lg:justify-end lg:pr-16">
           <div
-            class="absolute rounded-full h-[370px] w-[370px] blur-3xl bg-[linear-gradient(-45deg,lch(var(--color-info-500))_50%,lch(var(--color-secondary-500))_50%_)]"></div>
+            class="absolute rounded-full h-[370px] w-[370px] blur-3xl bg-[linear-gradient(-45deg,var(--color-info-500)_50%,var(--color-secondary-500)_50%_)]"></div>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             xml:space="preserve"
             fill-rule="evenodd"
-            class="z-30 w-[250px] mr-12 mt-9 h-auto -rotate-[12deg] drop-shadow-[0_20px_20px_lch(var(--color-black)/.60)]"
+            class="z-30 w-[250px] mr-12 mt-9 h-auto -rotate-[12deg] drop-shadow-[0_20px_20px_color-mix(in_oklab,var(--color-black)_60%,transparent)]"
             stroke-linejoin="round"
             stroke-miterlimit="2"
             clip-rule="evenodd"
@@ -90,9 +90,9 @@ const year = date.getFullYear();
                 y2="0"
                 gradientTransform="matrix(2158.3 2833.3 -3642.9 2775 87.5 83.3)"
                 gradientUnits="userSpaceOnUse">
-                <stop offset="0" style="stop-color: lch(var(--color-secondary-800))" />
-                <stop offset=".4" style="stop-color: lch(var(--color-secondary-600))" />
-                <stop offset="1" style="stop-color: lch(var(--color-info-500))" />
+                <stop offset="0" style="stop-color: var(--color-secondary-800)" />
+                <stop offset=".4" style="stop-color: var(--color-secondary-600)" />
+                <stop offset="1" style="stop-color: var(--color-info-500)" />
               </linearGradient>
               <linearGradient
                 id="b"
@@ -102,8 +102,8 @@ const year = date.getFullYear();
                 y2="0"
                 gradientTransform="matrix(399.7 399.7 -399.8 399.7 933.5 1318.9)"
                 gradientUnits="userSpaceOnUse">
-                <stop offset="0" style="stop-color: lch(var(--color-info-400))" />
-                <stop offset="1" style="stop-color: lch(var(--color-secondary-600))" />
+                <stop offset="0" style="stop-color: var(--color-info-400)" />
+                <stop offset="1" style="stop-color: var(--color-secondary-600)" />
               </linearGradient>
               <linearGradient
                 id="c"
@@ -113,8 +113,8 @@ const year = date.getFullYear();
                 y2="0"
                 gradientTransform="rotate(54 -190.5 404) scale(1139.4)"
                 gradientUnits="userSpaceOnUse">
-                <stop offset="0" style="stop-color: lch(var(--color-info-400))" />
-                <stop offset="1" style="stop-color: lch(var(--color-secondary-500))" />
+                <stop offset="0" style="stop-color: var(--color-info-400)" />
+                <stop offset="1" style="stop-color: var(--color-secondary-500)" />
               </linearGradient>
               <linearGradient
                 id="d"
@@ -124,9 +124,9 @@ const year = date.getFullYear();
                 y2="0"
                 gradientTransform="matrix(118 839 -839 118 806 249.4)"
                 gradientUnits="userSpaceOnUse">
-                <stop offset="0" style="stop-color: lch(var(--color-warning-200))" />
-                <stop offset=".1" style="stop-color: lch(var(--color-warning-300))" />
-                <stop offset="1" style="stop-color: lch(var(--color-warning-400))" />
+                <stop offset="0" style="stop-color: var(--color-warning-200)" />
+                <stop offset=".1" style="stop-color: var(--color-warning-300)" />
+                <stop offset="1" style="stop-color: var(--color-warning-400)" />
               </linearGradient>
             </defs>
           </svg>

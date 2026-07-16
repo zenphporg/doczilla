@@ -1,5 +1,5 @@
 import { onMounted, onUnmounted, onUpdated, type Ref } from 'vue';
-import { throttleAndDebounce } from '@/support/utils.js';
+import { throttleAndDebounce } from '@/support/utils';
 
 const PAGE_OFFSET = 65;
 

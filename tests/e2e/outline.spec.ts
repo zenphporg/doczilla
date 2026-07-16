@@ -1,11 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { watchConsole } from './support/console.js';
+import { test, expect, type Page } from '@playwright/test';
+import { watchConsole } from './support/console';
 
 // Covers composables/outline.ts: getHeaders/resolveHeaders build the aside, and
 // useActiveAnchor highlights the section you've scrolled to. The smoke suite never
 // scrolls, so without this the whole composable is untested.
 
-const activeLinks = (page) =>
+const activeLinks = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll('.outline-link')]
       .filter((a) => a.classList.contains('!text-primary-500'))
@@ -39,7 +39,8 @@ test('scrolling activates the matching outline link, and returning to the top cl
   // scrollIntoViewIfNeeded, which is a no-op when the heading is already on screen)
   // makes the expected result exact: that heading's link, and only it.
   const targetHash = await page.evaluate(() => {
-    const heading = document.querySelectorAll('.content h2')[1];
+    // querySelectorAll gives Element; offsetTop is HTMLElement.
+    const heading = document.querySelectorAll<HTMLElement>('.content h2')[1];
     window.scrollTo(0, heading.offsetTop + 10);
     return '#' + heading.id;
   });

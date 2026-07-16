@@ -1,17 +1,18 @@
 import 'dotenv/config';
 import { defineConfigWithTheme } from 'vitepress';
 import MarkdownItContainer from 'markdown-it-container';
-import { versions } from './theme/data/versions.js';
-import { sidebar } from './theme/data/sidebar.js';
+import type Token from 'markdown-it/lib/token.mjs';
+import { versions } from './theme/data/versions.ts';
+import { sidebar } from './theme/data/sidebar.ts';
 
 const defaultVersion =
   versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : 'main';
 
-import viteConfig from '../vite.config.js';
+import viteConfig from '../vite.config.ts';
 
 export default defineConfigWithTheme({
   title: 'Docs Starter',
-  description: 'Use this package for your Tailwind based documentation.',
+  description: 'Use this package for your Tailwind styled documentation.',
   base: '/',
   cleanUrls: true,
   srcDir: './src',
@@ -30,10 +31,10 @@ export default defineConfigWithTheme({
     },
     config(md) {
       md.use(MarkdownItContainer, 'abstract', {
-        validate: function (params) {
+        validate: function (params: string) {
           return !!params.trim().match(/^abstract\s+(.*)$/);
         },
-        render: function (tokens, idx) {
+        render: function (tokens: Token[], idx: number) {
           var m = tokens[idx].info.trim().match(/^abstract\s+(.*)$/);
 
           if (tokens[idx].nesting === 1) {

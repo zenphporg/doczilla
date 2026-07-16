@@ -1,7 +1,8 @@
-import { test, expect } from '@playwright/test';
-import { watchConsole } from './support/console.js';
+import { test, expect, type Page, type Route } from '@playwright/test';
+import { watchConsole } from './support/console';
+import type { SearchRecord } from '@/types';
 
-const hit = (over = {}) => ({
+const hit = (over: Partial<SearchRecord> = {}): SearchRecord => ({
   id: 1,
   title: 'The Atomic Breath',
   category: 'Unleashing the Beast',
@@ -16,8 +17,8 @@ const hit = (over = {}) => ({
 // Stub Meilisearch at the network layer. Keeps the suite hermetic — no server, no
 // keys, no certificate authority — and makes the zero-results path assertable,
 // which is awkward to trigger reliably against a real index.
-const stubSearch = (page) =>
-  page.route('**/indexes/**/search*', async (route) => {
+const stubSearch = (page: Page) =>
+  page.route('**/indexes/**/search*', async (route: Route) => {
     const query = (route.request().postDataJSON()?.q ?? '').toLowerCase();
     const hits = query.includes('kaiju')
       ? [hit(), hit({ id: 2, header: 'The Nuclear Nature', slug: 'the-nuclear-nature' })]
@@ -29,7 +30,7 @@ const stubSearch = (page) =>
 // Search.vue renders the trigger button and registers the Cmd+K handler in the same
 // component, so a visible button means the listener is attached. Pressing before
 // hydration is a silent no-op, which is a race, not a failure.
-const openSearch = async (page) => {
+const openSearch = async (page: Page) => {
   await expect(page.getByRole('button', { name: /search/i })).toBeVisible();
   await page.keyboard.press('ControlOrMeta+k');
   await expect(page.getByPlaceholder('Search ...')).toBeVisible();

@@ -28,7 +28,7 @@ const useBase = (path: string) => {
         <span class="text-sm font-semibold text-surface-900 dark:text-surface-300"> Or ... </span>
         <a
           :href="useBase(`/${version}/${page}`)"
-          class="rounded-md bg-primary-500 px-3.5 py-2.5 text-sm font-semibold !border-none !text-surface-950 shadow-sm">
+          class="rounded-md bg-primary-500 px-3.5 py-2.5 text-sm font-semibold !border-none !text-surface-950 shadow-xs">
           Start from Scratch
         </a>
       </div>

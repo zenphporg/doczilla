@@ -1,3 +1,30 @@
+import type { Options } from 'semantic-release';
+
+/**
+ * Loaded by semantic-release through cosmiconfig, which resolves `release.config.ts`
+ * and transpiles it with the `typescript` package (see its `.ts` loader). This runs in
+ * CI under node:21.7.1, which cannot strip types itself — cosmiconfig does the work, so
+ * the Node floor in `engines` does not apply here.
+ */
+
+/** The subset of a conventional-changelog commit this config touches. */
+interface Commit {
+  type?: string | null;
+  scope?: string | null;
+  subject?: string | null;
+  hash?: string | null;
+  shortHash?: string;
+  references: { issue: string }[];
+}
+
+/** The writer context conventional-changelog hands to `transform`. */
+interface WriterContext {
+  repository?: string;
+  host?: string;
+  owner?: string;
+  repoUrl?: string;
+}
+
 const commitAnalyzerOptions = {
   preset: 'conventionalcommits',
   releaseRules: [
@@ -19,10 +46,12 @@ const commitAnalyzerOptions = {
 
 const releaseNotesGeneratorOptions = {
   writerOpts: {
-    transform: (commit, context) => {
-      const issues = [];
+    transform: (commit: Commit, context: WriterContext) => {
+      const issues: string[] = [];
 
-      const types = {
+      // Honest about the miss: an unrecognised type maps to undefined, which is what
+      // makes conventional-changelog drop the commit from the notes entirely.
+      const types: Record<string, string | undefined> = {
         breaking: 'Breaking',
         feat: 'Features',
         fix: 'Bug Fixes',
@@ -35,7 +64,7 @@ const releaseNotesGeneratorOptions = {
         test: 'Code Testing',
       };
 
-      commit.type = types[commit.type];
+      commit.type = commit.type ? types[commit.type] : undefined;
 
       if (typeof commit.hash === 'string') {
         commit.shortHash = commit.hash.substring(0, 7);
@@ -81,6 +110,8 @@ export default {
   debug: true,
   branches: ['+([0-9])?(.{+([0-9]),x}).x', 'main'],
   repositoryUrl: 'https://gitlab.com/zenphp/doczilla',
+  // `satisfies` rather than an annotation: it checks the shape without widening
+  // `plugins` to PluginSpec[], which would lose the per-plugin option types.
 
   plugins: [
     ['@semantic-release/commit-analyzer', commitAnalyzerOptions],
@@ -105,4 +136,4 @@ export default {
       },
     ],
   ],
-};
+} satisfies Options;

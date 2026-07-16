@@ -52,7 +52,7 @@ const switchVersion = (version: Version) => {
       <span class="inline-flex rounded-full">
         <button
           type="button"
-          class="inline-flex items-center justify-between px-3 py-2 text-sm font-medium leading-4 transition-colors duration-500 rounded-full text-surface-500 bg-surface-100 dark:bg-surface-950 hover:bg-surface-200 hover:text-surface-700 focus:outline-none dark:text-surface-300 dark:hover:bg-surface-800">
+          class="inline-flex items-center justify-between px-3 py-2 text-sm font-medium leading-4 transition-colors duration-500 rounded-full text-surface-500 bg-surface-100 dark:bg-surface-950 hover:bg-surface-200 hover:text-surface-700 focus:outline-hidden dark:text-surface-300 dark:hover:bg-surface-800">
           <div
             class="flex items-center justify-between group"
             :class="[activeVersion ? '' : 'text-surface-400 dark:text-surface-600']">

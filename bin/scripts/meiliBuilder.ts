@@ -1,5 +1,5 @@
 import fs from 'fs';
-import siteConfig from '../../.vitepress/config.js';
+import siteConfig from '../../.vitepress/config.ts';
 import { Meilisearch } from 'meilisearch';
 import { logWithColor } from './logger.ts';
 
