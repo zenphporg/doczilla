@@ -1,90 +1,90 @@
 # Release Notes
 
-# [1.1.0](https://gitlab.com/zenphp/doczilla/compare/v1.0.7...v1.1.0) (2026-07-16)
+# [1.1.0](https://github.com/zenphporg/doczilla/compare/v1.0.7...v1.1.0) (2026-07-16)
 
 
 ### Features
 
-* convert app to typescript and tailwind 4 ([6705a79](https://gitlab.com/zenphp/doczilla/commit/6705a792df330ccdfa1c34ccdb8d2ab5efba12a5))
+* convert app to typescript and tailwind 4 ([6705a79](https://github.com/zenphporg/doczilla/commit/6705a792df330ccdfa1c34ccdb8d2ab5efba12a5))
 
 
 ### Work in Progress
 
-* finish tailwind and ts conversion ([b715a77](https://gitlab.com/zenphp/doczilla/commit/b715a773a3d89d7ab457f7674da0e4f810bf2214))
-* fix the release config and untrack data ([015a6c4](https://gitlab.com/zenphp/doczilla/commit/015a6c40536044e3d6305f0d5b10e65564d88c3f))
+* finish tailwind and ts conversion ([b715a77](https://github.com/zenphporg/doczilla/commit/b715a773a3d89d7ab457f7674da0e4f810bf2214))
+* fix the release config and untrack data ([015a6c4](https://github.com/zenphporg/doczilla/commit/015a6c40536044e3d6305f0d5b10e65564d88c3f))
 
-## [1.0.7](https://gitlab.com/zenphp/doczilla/compare/v1.0.6...v1.0.7) (2024-05-08)
-
-
-### Bug Fixes
-
-* updates meilisearch to prevent flash ([4e33a94](https://gitlab.com/zenphp/doczilla/commit/4e33a94058df9a8d83fa95aadfc644437d67f626))
-
-## [1.0.6](https://gitlab.com/zenphp/doczilla/compare/v1.0.5...v1.0.6) (2024-05-08)
+## [1.0.7](https://github.com/zenphporg/doczilla/compare/v1.0.6...v1.0.7) (2024-05-08)
 
 
 ### Bug Fixes
 
-* missing search type key in config ([bf486cc](https://gitlab.com/zenphp/doczilla/commit/bf486cc8a6335807b21a74398baaf65951e9b11b))
+* updates meilisearch to prevent flash ([4e33a94](https://github.com/zenphporg/doczilla/commit/4e33a94058df9a8d83fa95aadfc644437d67f626))
 
-## [1.0.5](https://gitlab.com/zenphp/doczilla/compare/v1.0.4...v1.0.5) (2024-05-08)
+## [1.0.6](https://github.com/zenphporg/doczilla/compare/v1.0.5...v1.0.6) (2024-05-08)
 
 
 ### Bug Fixes
 
-* un-ignore maintenance.md ([aca4f74](https://gitlab.com/zenphp/doczilla/commit/aca4f7438085f48c7f255b2b2acee324baf576e6))
+* missing search type key in config ([bf486cc](https://github.com/zenphporg/doczilla/commit/bf486cc8a6335807b21a74398baaf65951e9b11b))
 
-## [1.0.4](https://gitlab.com/zenphp/doczilla/compare/v1.0.3...v1.0.4) (2024-05-08)
+## [1.0.5](https://github.com/zenphporg/doczilla/compare/v1.0.4...v1.0.5) (2024-05-08)
+
+
+### Bug Fixes
+
+* un-ignore maintenance.md ([aca4f74](https://github.com/zenphporg/doczilla/commit/aca4f7438085f48c7f255b2b2acee324baf576e6))
+
+## [1.0.4](https://github.com/zenphporg/doczilla/compare/v1.0.3...v1.0.4) (2024-05-08)
 
 
 ### Code Refactoring
 
-* add elements from live production tests ([503cd12](https://gitlab.com/zenphp/doczilla/commit/503cd123248044e03636f08f39db836893a85e7f))
+* add elements from live production tests ([503cd12](https://github.com/zenphporg/doczilla/commit/503cd123248044e03636f08f39db836893a85e7f))
 
-## [1.0.3](https://gitlab.com/zenphp/doczilla/compare/v1.0.2...v1.0.3) (2024-04-03)
+## [1.0.3](https://github.com/zenphporg/doczilla/compare/v1.0.2...v1.0.3) (2024-04-03)
 
 
 ### Code Refactoring
 
-* remove typography plugin new css ([513e82a](https://gitlab.com/zenphp/doczilla/commit/513e82a8dd4d0b6f2abdeb3b88bf67a931f91182))
+* remove typography plugin new css ([513e82a](https://github.com/zenphporg/doczilla/commit/513e82a8dd4d0b6f2abdeb3b88bf67a931f91182))
 
-## [1.0.2](https://gitlab.com/zenphp/doczilla/compare/v1.0.1...v1.0.2) (2024-04-01)
-
-
-### Bug Fixes
-
-* grids, sticky header, scroll issues ([5de9689](https://gitlab.com/zenphp/doczilla/commit/5de96891b679159a66a2a54b9d9753c719bc139d))
-
-
-### Work in Progress
-
-* restyling for css grid and home page ([0f36dc7](https://gitlab.com/zenphp/doczilla/commit/0f36dc7f1225cb132a81b22b3a005d165284aeb1))
-
-## [1.0.1](https://gitlab.com/zenphp/doczilla/compare/v1.0.0...v1.0.1) (2024-03-29)
+## [1.0.2](https://github.com/zenphporg/doczilla/compare/v1.0.1...v1.0.2) (2024-04-01)
 
 
 ### Bug Fixes
 
-* updates to fix installation ([2e790b3](https://gitlab.com/zenphp/doczilla/commit/2e790b3f42477c93c0836585fb3498320d3b63d7))
+* grids, sticky header, scroll issues ([5de9689](https://github.com/zenphporg/doczilla/commit/5de96891b679159a66a2a54b9d9753c719bc139d))
 
 
 ### Work in Progress
 
-* additional changes for 1.0 ([62dca79](https://gitlab.com/zenphp/doczilla/commit/62dca792a7eea9904a80a1ba49191bff152151bb))
+* restyling for css grid and home page ([0f36dc7](https://github.com/zenphporg/doczilla/commit/0f36dc7f1225cb132a81b22b3a005d165284aeb1))
+
+## [1.0.1](https://github.com/zenphporg/doczilla/compare/v1.0.0...v1.0.1) (2024-03-29)
+
+
+### Bug Fixes
+
+* updates to fix installation ([2e790b3](https://github.com/zenphporg/doczilla/commit/2e790b3f42477c93c0836585fb3498320d3b63d7))
+
+
+### Work in Progress
+
+* additional changes for 1.0 ([62dca79](https://github.com/zenphporg/doczilla/commit/62dca792a7eea9904a80a1ba49191bff152151bb))
 
 # 1.0.0 (2024-03-28)
 
 
 ### Breaking
 
-* initial commit ([70e2b37](https://gitlab.com/zenphp/doczilla/commit/70e2b3758fe4c15b412e3e2e7abf4dd907c508ce))
+* initial commit ([70e2b37](https://github.com/zenphporg/doczilla/commit/70e2b3758fe4c15b412e3e2e7abf4dd907c508ce))
 
 
 ### Maintenance
 
-* code styles ([e20a9be](https://gitlab.com/zenphp/doczilla/commit/e20a9bed13b05e29210fc9cb06aaf5562269d2f4))
+* code styles ([e20a9be](https://github.com/zenphporg/doczilla/commit/e20a9bed13b05e29210fc9cb06aaf5562269d2f4))
 
 
 ### Work in Progress
 
-* continue setting up repository for 1.0 ([a0568aa](https://gitlab.com/zenphp/doczilla/commit/a0568aa3e31ba992d4fa8501553c0053edcd1147))
+* continue setting up repository for 1.0 ([a0568aa](https://github.com/zenphporg/doczilla/commit/a0568aa3e31ba992d4fa8501553c0053edcd1147))

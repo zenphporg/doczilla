@@ -74,7 +74,7 @@ export default defineConfigWithTheme({
       page: '/',
     },
     copyright: 'Jetstream Labs, LLC',
-    gitlabUrl: 'https://gitlab.com/zenphp/doczilla',
+    githubUrl: 'https://github.com/zenphporg/doczilla',
     twitterUrl: 'https://twitter.com/secondmanveran',
     search: {
       provider: process.env.SEARCH_TYPE, // local or meilisearch only

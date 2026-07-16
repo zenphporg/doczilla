@@ -1,10 +1,9 @@
 import type { Options } from 'semantic-release';
 
 /**
- * Loaded by semantic-release through cosmiconfig, which resolves `release.config.ts`
- * and transpiles it with the `typescript` package (see its `.ts` loader). This runs in
- * CI under node:21.7.1, which cannot strip types itself — cosmiconfig does the work, so
- * the Node floor in `engines` does not apply here.
+ * Loaded by semantic-release through cosmiconfig, which resolves `release.config.ts` and
+ * transpiles it with the `typescript` package (see its `.ts` loader) — so this file needs
+ * no build step, and does not depend on Node's type stripping.
  */
 
 /** The subset of a conventional-changelog commit this config touches. */
@@ -111,7 +110,7 @@ const releaseNotesGeneratorOptions = {
 export default {
   debug: true,
   branches: ['+([0-9])?(.{+([0-9]),x}).x', 'main'],
-  repositoryUrl: 'https://gitlab.com/zenphp/doczilla',
+  repositoryUrl: 'https://github.com/zenphporg/doczilla',
   // `satisfies` rather than an annotation: it checks the shape without widening
   // `plugins` to PluginSpec[], which would lose the per-plugin option types.
 
@@ -131,11 +130,6 @@ export default {
         assets: ['CHANGELOG.md'],
       },
     ],
-    [
-      '@semantic-release/gitlab',
-      {
-        publish: true,
-      },
-    ],
+    '@semantic-release/github',
   ],
 } satisfies Options;

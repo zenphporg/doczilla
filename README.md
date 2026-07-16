@@ -1,4 +1,4 @@
-<img src=".gitlab/img/logo.png" />
+<img src=".github/img/logo.png" />
 
 # Doczilla
 

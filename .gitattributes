@@ -6,10 +6,10 @@
 
 /.editorconfig export-ignore
 /.gitattributes export-ignore
-/.gitlab export-ignore
+/.github export-ignore
 /.husky export-ignore
 /.gitignore export-ignore
 /.prettierignore export-ignore
 /.prettierrc export-ignore
-/release.config.js export-ignore
-/.gitlab-ci.yml export-ignore
+/release.config.ts export-ignore
+/tests export-ignore

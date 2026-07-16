@@ -1,5 +1,5 @@
 /node_modules
-/.vscode
+/.zed
 .DS_Store
 .idea
 /.vitepress/cache

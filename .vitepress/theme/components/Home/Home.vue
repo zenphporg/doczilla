@@ -7,7 +7,8 @@ import type { ThemeConfig } from '@/types';
 const { theme } = useData<ThemeConfig>();
 
 const version = theme.value.defaults?.version;
-const gitlab = theme.value.gitlabUrl;
+// Whichever host the user configured — the theme supports both.
+const repoUrl = theme.value.githubUrl ?? theme.value.gitlabUrl;
 const company = theme.value.copyright;
 
 const date = new Date();
@@ -40,7 +41,8 @@ const year = date.getFullYear();
             </span>
           </a>
           <a
-            :href="gitlab"
+            v-if="repoUrl"
+            :href="repoUrl"
             target="_blank"
             rel="noopener nofollow"
             class="text-2xl font-medium leading-6 transition-colors duration-500 text-surface-800 hover:text-warning-800 dark:text-surface-400 dark:hover:text-primary-500">
