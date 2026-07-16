@@ -1,5 +1,18 @@
 # Release Notes
 
+# [1.1.0](https://gitlab.com/zenphp/doczilla/compare/v1.0.7...v1.1.0) (2026-07-16)
+
+
+### Features
+
+* convert app to typescript and tailwind 4 ([6705a79](https://gitlab.com/zenphp/doczilla/commit/6705a792df330ccdfa1c34ccdb8d2ab5efba12a5))
+
+
+### Work in Progress
+
+* finish tailwind and ts conversion ([b715a77](https://gitlab.com/zenphp/doczilla/commit/b715a773a3d89d7ab457f7674da0e4f810bf2214))
+* fix the release config and untrack data ([015a6c4](https://gitlab.com/zenphp/doczilla/commit/015a6c40536044e3d6305f0d5b10e65564d88c3f))
+
 ## [1.0.7](https://gitlab.com/zenphp/doczilla/compare/v1.0.6...v1.0.7) (2024-05-08)
 
 
