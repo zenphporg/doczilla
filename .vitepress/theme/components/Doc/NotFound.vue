@@ -1,9 +1,11 @@
-<script setup>
-const { theme } = useData();
+<script setup lang="ts">
+import { useData, withBase } from 'vitepress';
+import type { ThemeConfig } from '@/types';
+const { theme } = useData<ThemeConfig>();
 const version = theme.value.defaults?.version;
 const page = theme.value.defaults?.page;
 
-const useBase = (path) => {
+const useBase = (path: string) => {
   return withBase(path);
 };
 </script>

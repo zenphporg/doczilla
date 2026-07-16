@@ -1,8 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData, useRouter, withBase } from 'vitepress';
 import SidebarItem from '@/components/Doc/SidebarItem.vue';
 import Logo from '@/components/Doc/Logo.vue';
+import type { SidebarEntry, SidebarGroup, ThemeConfig } from '@/types';
 
-const { site, theme } = useData();
+const { site, theme } = useData<ThemeConfig>();
 const { route } = useRouter();
 
 const props = defineProps({
@@ -20,12 +23,14 @@ const sidebar = computed(() => {
   return theme.value.sidebar[menuVersion.value];
 });
 
+const isGroup = (entry: SidebarEntry): entry is SidebarGroup => Array.isArray((entry as SidebarGroup).items);
+
 const sidebarItems = computed(() =>
-  (Array.isArray(sidebar.value) ? sidebar.value : []).map((item) => ({
-    ...item,
-    items: item.items ? item.items.map((i) => ({ ...i, link: withBase(i.link) })) : undefined,
-    link: item.items ? undefined : withBase(item.link),
-  }))
+  (Array.isArray(sidebar.value) ? sidebar.value : []).map((entry) =>
+    isGroup(entry)
+      ? { text: entry.text, items: entry.items.map((i) => ({ ...i, link: withBase(i.link) })), link: undefined }
+      : { text: entry.text, items: undefined, link: withBase(entry.link) }
+  )
 );
 </script>
 

@@ -2,11 +2,11 @@ import 'dotenv/config';
 import { promises as fs } from 'fs';
 import path from 'path';
 import siteConfig from '../../.vitepress/config.js';
-import { generateVersions } from './versionBuilder.js';
-import { generateSidebar } from './sidebarBuilder.js';
-import { generateIndex } from './searchBuilder.js';
-import { logWithColor } from './logger.js';
-import { pullVersions } from './pullVersions.js';
+import { generateVersions } from './versionBuilder.ts';
+import { generateSidebar } from './sidebarBuilder.ts';
+import { generateIndex } from './searchBuilder.ts';
+import { logWithColor, errorMessage } from './logger.ts';
+import { pullVersions } from './pullVersions.ts';
 
 const runPullVersions = async () => {
   if (process.env.REPO_URL && process.env.DOC_VERSIONS) {
@@ -25,7 +25,7 @@ const runGenerateVersions = async () => {
       generateVersions();
     }
   } catch (error) {
-    logWithColor(`Error reading the directory: ${error.message}`, 'red');
+    logWithColor(`Error reading the directory: ${errorMessage(error)}`, 'red');
   }
 };
 
@@ -34,7 +34,7 @@ const runGenerateSidebar = async () => {
 };
 
 const runGenerateIndex = async () => {
-  if (siteConfig.themeConfig.search.provider === 'meilisearch') {
+  if (siteConfig.themeConfig?.search.provider === 'meilisearch') {
     if (process.env.SEARCH_HOST && process.env.ADMIN_KEY) {
       await generateIndex();
     } else {

@@ -1,8 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 import AsideOutline from '@/components/Doc/AsideOutline.vue';
 import PrevNext from '@/components/Doc/PageFooter.vue';
+import type { ThemeConfig } from '@/types';
 
-const { page, theme } = useData();
+const { page, theme } = useData<ThemeConfig>();
 
 const shouldShowOutline = computed(() => {
   return page.value.frontmatter.hasOwnProperty('outline') ? page.value.frontmatter.outline : true;
@@ -13,7 +16,7 @@ const shouldShowPrevNext = computed(() => {
   for (const path in sidebar) {
     if (Array.isArray(sidebar[path])) {
       for (const block of sidebar[path]) {
-        if (block.items && Array.isArray(block.items) && block.items.length > 1) {
+        if ('items' in block && Array.isArray(block.items) && block.items.length > 1) {
           return true;
         }
       }

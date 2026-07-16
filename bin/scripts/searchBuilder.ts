@@ -3,8 +3,14 @@ import fs from 'fs';
 import path from 'path';
 import { promisify } from 'util';
 import matter from 'gray-matter';
-import { indexSearchData } from './meiliBuilder.js';
-import { logWithColor } from './logger.js';
+import { indexSearchData } from './meiliBuilder.ts';
+import { logWithColor, errorMessage } from './logger.ts';
+// The generator writes exactly what the theme reads; sharing the type keeps the two
+// ends of search.json from drifting. `import type` is erased, so node never resolves it.
+import type { SearchRecord } from '@/types';
+
+/** A section before the page-level fields (id/title/category/version) are merged in. */
+type Section = Pick<SearchRecord, 'header' | 'slug' | 'content' | 'url'>;
 
 // Promisify fs methods
 const readdir = promisify(fs.readdir);
@@ -17,8 +23,8 @@ const outputFilePath = path.join(process.cwd(), '.vitepress/theme/data/search.js
 const configFilePath = path.join(process.cwd(), '.vitepress/config.js');
 
 // Helper functions
-const isMarkdownFile = (file) => file.endsWith('.md');
-const createSlug = (text) => {
+const isMarkdownFile = (file: string) => file.endsWith('.md');
+const createSlug = (text: string) => {
   return text
     .toLowerCase()
     .trim()
@@ -28,7 +34,7 @@ const createSlug = (text) => {
 };
 
 // Function to process and clean the content
-const processContent = (content) => {
+const processContent = (content: string) => {
   let cleanedContent = content
     .replace(/\[\[toc\]\]\n+/g, '') // Remove [[toc]] and following newlines
     .replace(/\{\{[^}]*\}\}/g, '') // Remove {{ }} content
@@ -45,10 +51,10 @@ const processContent = (content) => {
 };
 
 // Function to extract sections from markdown content
-const extractSections = (content, filePath, cleanUrls) => {
+const extractSections = (content: string, filePath: string, cleanUrls: boolean): Section[] => {
   const headerRegex = /^## (.+?)\s*(?:\{\..*?\})?$/gm;
   let match;
-  const sections = [];
+  const sections: Section[] = [];
   let lastPos = 0;
 
   while ((match = headerRegex.exec(content)) !== null) {
@@ -72,7 +78,7 @@ const extractSections = (content, filePath, cleanUrls) => {
 };
 
 // Process directory recursively
-const processDirectory = async (dir, results = [], cleanUrls) => {
+const processDirectory = async (dir: string, results: SearchRecord[] = [], cleanUrls: boolean) => {
   const directoryPath = path.join(srcPath, dir);
   const files = await readdir(directoryPath, { withFileTypes: true });
 
@@ -85,7 +91,7 @@ const processDirectory = async (dir, results = [], cleanUrls) => {
       const parsed = matter(content);
       const sections = extractSections(parsed.content, path.join(dir, file.name), cleanUrls);
 
-      sections.forEach((section, index) => {
+      sections.forEach((section) => {
         results.push({
           id: results.length + 1,
           title: parsed.data.title || 'Untitled',
@@ -113,10 +119,10 @@ const generateIndex = async () => {
     logWithColor('Search index generated successfully.', 'green');
 
     if (searchProvider === 'meilisearch') {
-      indexSearchData();
+      await indexSearchData();
     }
   } catch (error) {
-    logWithColor(`Error generating search index: ${error.message}`, 'red');
+    logWithColor(`Error generating search index: ${errorMessage(error)}`, 'red');
   }
 };
 

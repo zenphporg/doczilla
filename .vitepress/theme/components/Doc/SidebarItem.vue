@@ -1,8 +1,9 @@
-<script setup>
-const props = defineProps({
-  item: Object,
-  entry: String,
-});
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useSidebarControl } from 'composable';
+import type { SidebarItem } from '@/types';
+
+const props = defineProps<{ item: SidebarItem; entry?: string }>();
 
 const { isActiveLink } = useSidebarControl(computed(() => props.item));
 

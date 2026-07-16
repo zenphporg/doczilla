@@ -1,8 +1,10 @@
-<script setup>
+<script setup lang="ts">
+import { useData } from 'vitepress';
 import Header from '@/components/Home/Header.vue';
 import Card from '@/components/Home/Card.vue';
+import type { ThemeConfig } from '@/types';
 
-const { theme } = useData();
+const { theme } = useData<ThemeConfig>();
 
 const version = theme.value.defaults?.version;
 const gitlab = theme.value.gitlabUrl;

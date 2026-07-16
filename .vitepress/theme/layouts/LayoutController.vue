@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 import DocLayout from '@/components/Doc/Layout.vue';
 import HomeLayout from '@/components/Home/Layout.vue';
 import MaintenanceLayout from '@/components/Maintenance/Layout.vue';

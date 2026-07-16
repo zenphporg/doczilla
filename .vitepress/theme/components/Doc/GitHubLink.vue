@@ -1,5 +1,8 @@
-<script setup>
-const { theme } = useData();
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData } from 'vitepress';
+import type { ThemeConfig } from '@/types';
+const { theme } = useData<ThemeConfig>();
 const githubUrl = computed(() => theme.value.githubUrl);
 </script>
 

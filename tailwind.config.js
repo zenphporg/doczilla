@@ -15,7 +15,7 @@ export default {
         large: 'minmax(min-content, 18rem) 1fr',
         small: '0 100%',
         outline: '1fr minmax(min-content, 18rem)',
-        noline: '100% 0',
+        noline: 'minmax(0, 991px) 0',
       },
       gridTemplateRows: {
         layout: 'auto 1fr auto',

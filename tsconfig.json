@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "module": "esnext",
+    "target": "esnext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": false,
+    // bin/ runs through Node's native type stripping, which does not rewrite import
+    // specifiers — so those files import './logger.ts' literally and tsc must allow it.
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "preserve",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": [".vitepress/theme/*"],
+      "composable": [".vitepress/theme/composables/index.ts"]
+    }
+  },
+  "include": [".vitepress/**/*.ts", ".vitepress/**/*.vue", "tests/**/*.ts", "bin/**/*.ts", "*.ts"],
+  "exclude": ["node_modules", "dist", ".vitepress/cache", "src"]
+}

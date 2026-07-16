@@ -1,4 +1,7 @@
-<script setup>
+<script setup lang="ts">
+import { ref, watch } from 'vue';
+import { useData, useRouter } from 'vitepress';
+import { useVersion } from 'composable';
 import Page from '@/components/Doc/Page.vue';
 import NotFound from '@/components/Doc/NotFound.vue';
 import Sidebar from '@/components/Doc/Sidebar.vue';
@@ -6,11 +9,12 @@ import Header from '@/components/Doc/Header.vue';
 import ScrollTop from '@/components/Doc/ScrollTop.vue';
 import Logo from '@/components/Doc/Logo.vue';
 import Footer from '@/components/Doc/Footer.vue';
+import type { ThemeConfig } from '@/types';
 
 const slug = ref('');
 
 const router = useRouter();
-const { site, page, theme } = useData();
+const { site, page, theme } = useData<ThemeConfig>();
 const { updateVersionFromPath } = useVersion();
 const defaultVersion = theme.value.defaults?.version;
 

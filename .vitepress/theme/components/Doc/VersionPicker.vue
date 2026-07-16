@@ -1,16 +1,20 @@
-<script setup>
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue';
+import { useData, useRouter } from 'vitepress';
+import { useVersion } from 'composable';
 import Dropdown from '@/components/Doc/Dropdown.vue';
 import DropdownItem from '@/components/Doc/DropdownItem.vue';
+import type { ThemeConfig, Version } from '@/types';
 
 const router = useRouter();
-const { page, theme } = useData();
+const { page, theme } = useData<ThemeConfig>();
 const { currentVersion, updateVersionFromPath } = useVersion();
 
 const allVersions = theme.value.versions;
 const defaultPage = theme.value.defaults?.page;
 
-const nextPage = ref('');
-const nextVersion = ref('');
+const nextPage = ref<string | undefined>('');
+const nextVersion = ref<string | null>('');
 
 // prettier-ignore
 watch(() => router.route.path, (newPath) => {
@@ -29,7 +33,7 @@ const activeVersion = computed(() => {
   return nextVersion.value !== null ? `v${currentVersion.value}` : null;
 });
 
-const switchVersion = (version) => {
+const switchVersion = (version: Version) => {
   if (activeVersion.value !== null) {
     if (currentVersion.value !== version.text) {
       updateVersionFromPath(version.link);

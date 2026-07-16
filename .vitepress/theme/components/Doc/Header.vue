@@ -1,5 +1,8 @@
-<script setup>
-import { onContentUpdated } from 'vitepress';
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { onContentUpdated, useData } from 'vitepress';
+import { useBreakpoints, useEventListener } from '@vueuse/core';
+import { Dialog, DialogPanel, TransitionChild, TransitionRoot } from '@headlessui/vue';
 import VersionPicker from '@/components/Doc/VersionPicker.vue';
 import ThemeSwitcher from '@/components/Doc/ThemeSwitcher.vue';
 import Sidebar from '@/components/Doc/Sidebar.vue';
@@ -8,6 +11,7 @@ import GitlabLink from '@/components/Doc/GitlabLink.vue';
 import TwitterLink from '@/components/Doc/TwitterLink.vue';
 import HeaderLink from '@/components/Doc/HeaderLink.vue';
 import Search from '@/components/Doc/Search.vue';
+import type { ThemeConfig } from '@/types';
 
 // @vueuse/core still uses v2 breakpoints
 // replacing here with 3.4 values.
@@ -19,7 +23,7 @@ const breakpointsTailwind = {
   '2xl': '1536px',
 };
 
-const { theme } = useData();
+const { theme } = useData<ThemeConfig>();
 
 const props = defineProps({
   version: {
@@ -53,17 +57,17 @@ useEventListener('resize', () => {
 const versions = theme.value.versions;
 
 const navItems = computed(() => theme.value.nav);
-const shouldShowGitHubLink = computed(() => theme.value.githubUrl != false);
-const shouldShowGitlabLink = computed(() => theme.value.gitlabUrl != false);
-const shouldShowTwitterLink = computed(() => theme.value.twitterUrl != false);
+const shouldShowGitHubLink = computed(() => Boolean(theme.value.githubUrl));
+const shouldShowGitlabLink = computed(() => Boolean(theme.value.gitlabUrl));
+const shouldShowTwitterLink = computed(() => Boolean(theme.value.twitterUrl));
 const shouldShowNavItems = computed(() => theme.value.nav?.length > 0);
 const shouldShowVersionPicker = computed(() => versions?.length > 1);
 
-function setIsOpen(value) {
+function setIsOpen(value: boolean) {
   isOpen.value = value;
 }
 
-function setDotMenuOpen(value) {
+function setDotMenuOpen(value: boolean) {
   dotMenuOpen.value = value;
 }
 </script>
@@ -109,8 +113,8 @@ function setDotMenuOpen(value) {
             <a
               v-for="{ text, link, target, rel } in navItems"
               :href="link"
-              :target="[target ? target : '_self']"
-              :rel="[rel ? rel : 'related']"
+              :target="target ?? '_self'"
+              :rel="rel ?? 'related'"
               class="text-sm font-medium transition-colors duration-500 text-surface-600 dark:text-surface-400 hover:text-primary-500 dark:hover:text-primary-500"
               :class="{ 'external-link-icon': target === '_blank' }">
               {{ text }}

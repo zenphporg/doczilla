@@ -1,13 +1,12 @@
-<script setup>
-const props = defineProps({
-  color: {
-    type: String,
-    required: true,
-  },
-});
+<script setup lang="ts">
+import { computed } from 'vue';
+
+type CardColor = 'primary' | 'secondary' | 'success' | 'warning' | 'info' | 'danger';
+
+const props = defineProps<{ color: CardColor }>();
 
 const colorClasses = computed(() => {
-  const classes = {
+  const classes: Record<CardColor, string> = {
     primary:
       'text-primary-950 bg-gradient-to-br from-amber-600 from-10% via-primary-500 via-60% to-primary-400 to-90% dark:shadow-primary-900 border border-primary-600/50 dark:border-primary-400',
     secondary:

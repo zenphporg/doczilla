@@ -1,17 +1,18 @@
-<script setup>
-import { withBase } from 'vitepress';
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData, withBase } from 'vitepress';
+import { useEditLink, usePrevNext } from 'composable';
 import PrevNextLink from '@/components/Doc/PrevNextLink.vue';
+import type { ThemeConfig } from '@/types';
 
-const { theme } = useData();
+const { theme } = useData<ThemeConfig>();
 
 const editLink = useEditLink();
 const control = usePrevNext();
 
-const hasEditLink = computed(() => {
-  return theme.value.editLink && theme.value.editLink !== false;
-});
+const hasEditLink = computed(() => Boolean(theme.value.editLink));
 
-const useBase = (path) => {
+const useBase = (path: string) => {
   return withBase(path);
 };
 </script>

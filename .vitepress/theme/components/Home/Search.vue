@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+import { computed, defineAsyncComponent, ref } from 'vue';
+import { onKeyStroke } from '@vueuse/core';
 import SearchButton from '@/components/Home/SearchButton.vue';
 
 const SearchBox = computed(() => {
@@ -7,8 +9,8 @@ const SearchBox = computed(() => {
     : defineAsyncComponent(() => import('@/components/Doc/MeilisearchBox.vue'));
 });
 
-function isEditingContent(event) {
-  const element = event.target;
+function isEditingContent(event: KeyboardEvent) {
+  const element = event.target as HTMLElement;
   const tagName = element.tagName;
   return element.isContentEditable || tagName === 'INPUT' || tagName === 'SELECT' || tagName === 'TEXTAREA';
 }

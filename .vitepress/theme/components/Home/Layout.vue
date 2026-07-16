@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import Home from '@/components/Home/Home.vue';
 import Background from '@/components/Home/Background.vue';
 </script>

@@ -1,7 +1,7 @@
-<script setup>
-defineProps({
-  item: Object,
-});
+<script setup lang="ts">
+import type { NavItem } from '@/types';
+
+defineProps<{ item: NavItem }>();
 </script>
 
 <template>

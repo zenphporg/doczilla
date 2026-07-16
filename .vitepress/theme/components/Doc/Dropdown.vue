@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 const props = defineProps({
   align: {
     type: String,
@@ -15,16 +16,16 @@ const props = defineProps({
 });
 
 const open = ref(false);
-const dropdownRef = ref(null);
+const dropdownRef = ref<HTMLElement | null>(null);
 
-const closeOnEscape = (e) => {
+const closeOnEscape = (e: KeyboardEvent) => {
   if (open.value && e.key === 'Escape') {
     open.value = false;
   }
 };
 
-const onClickOutside = (event) => {
-  const target = event.target;
+const onClickOutside = (event: MouseEvent) => {
+  const target = event.target as Node;
 
   if (dropdownRef.value && !dropdownRef.value.contains(target)) {
     open.value = false;

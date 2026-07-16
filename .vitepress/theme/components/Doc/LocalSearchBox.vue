@@ -1,17 +1,28 @@
-<script setup>
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { useRouter } from 'vitepress';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+  Dialog,
+  DialogPanel,
+  TransitionChild,
+  TransitionRoot,
+} from '@headlessui/vue';
 import Fuse from 'fuse.js';
 import searchIndex from '../../data/search.json';
+import type { SearchRecord, SearchVersionGroup } from '@/types';
 
-const props = defineProps({
-  open: Boolean,
-});
+defineProps<{ open?: boolean }>();
 
-const emit = defineEmits(['close']);
+const emit = defineEmits<{ close: [] }>();
 const router = useRouter();
 const minLength = ref(2);
-const client = ref(null);
+const client = ref<Fuse<SearchRecord> | null>(null);
 
-const onEscapeKeyDown = (event) => {
+const onEscapeKeyDown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     handleClose();
   }
@@ -44,47 +55,44 @@ onUnmounted(() => {
   window.removeEventListener('keydown', onEscapeKeyDown);
 });
 
-const filteredResults = computed(() => {
-  if (query.value.length > 0) {
-    const response = client.value.search(query.value);
-
-    if (response && response.length > 0) {
-      const results = response.map((result) => result.item);
-
-      // Group by version and category
-      const grouped = results.reduce((acc, item) => {
-        const versionKey = item.version || 'unknown';
-        const categoryKey = item.category || 'Uncategorized';
-
-        if (!acc[versionKey]) acc[versionKey] = {};
-        if (!acc[versionKey][categoryKey]) acc[versionKey][categoryKey] = [];
-
-        acc[versionKey][categoryKey].push(item);
-        return acc;
-      }, {});
-
-      return Object.entries(grouped)
-        .sort(([versionA], [versionB]) => versionB.localeCompare(versionA))
-        .map(([version, categories]) => {
-          return {
-            version,
-            categories: Object.entries(categories)
-              .sort(([catA], [catB]) => catA.localeCompare(catB))
-              .map(([category, items]) => {
-                return {
-                  category,
-                  items: items.sort((a, b) => a.id - b.id),
-                };
-              }),
-          };
-        });
-    }
+const filteredResults = computed<SearchVersionGroup[]>(() => {
+  if (!client.value || query.value.length === 0) {
+    return [];
   }
 
-  return [];
+  const response = client.value.search(query.value);
+
+  if (response.length === 0) {
+    return [];
+  }
+
+  // Group by version and category
+  const grouped = response.reduce<Record<string, Record<string, SearchRecord[]>>>((acc, result) => {
+    const item = result.item;
+    const versionKey = item.version || 'unknown';
+    const categoryKey = item.category || 'Uncategorized';
+
+    acc[versionKey] ??= {};
+    acc[versionKey][categoryKey] ??= [];
+    acc[versionKey][categoryKey].push(item);
+
+    return acc;
+  }, {});
+
+  return Object.entries(grouped)
+    .sort(([versionA], [versionB]) => versionB.localeCompare(versionA))
+    .map(([version, categories]) => ({
+      version,
+      categories: Object.entries(categories)
+        .sort(([catA], [catB]) => catA.localeCompare(catB))
+        .map(([category, items]) => ({
+          category,
+          items: items.sort((a, b) => a.id - b.id),
+        })),
+    }));
 });
 
-const truncateString = (str) => {
+const truncateString = (str: string) => {
   if (str.length <= 59) {
     return str;
   }
@@ -92,11 +100,12 @@ const truncateString = (str) => {
 };
 
 const handleClose = () => {
-  open.value = false;
+  // `open` is a prop owned by Search.vue; emitting close is what actually shuts the
+  // dialog. (This used to assign `open.value`, which silently hit window.open.)
   emit('close');
 };
 
-const onSelect = (item) => {
+const onSelect = (item: SearchRecord) => {
   handleClose();
 
   rawQuery.value = '';

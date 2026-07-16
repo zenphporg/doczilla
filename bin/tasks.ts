@@ -1,4 +1,4 @@
-import { runPullVersions, runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.js';
+import { runPullVersions, runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.ts';
 
 const task = process.argv[2]; // Get the task name from command-line arguments
 

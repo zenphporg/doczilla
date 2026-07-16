@@ -1,13 +1,16 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 import ThemeSwitcher from '@/components/Doc/ThemeSwitcher.vue';
 import Search from '@/components/Home/Search.vue';
 import GitlabLink from '@/components/Doc/GitlabLink.vue';
 import TwitterLink from '@/components/Doc/TwitterLink.vue';
+import type { ThemeConfig } from '@/types';
 
-const { theme } = useData();
+const { theme } = useData<ThemeConfig>();
 
-const shouldShowGitlabLink = computed(() => theme.value.gitlabUrl != false);
-const shouldShowTwitterLink = computed(() => theme.value.twitterUrl != false);
+const shouldShowGitlabLink = computed(() => Boolean(theme.value.gitlabUrl));
+const shouldShowTwitterLink = computed(() => Boolean(theme.value.twitterUrl));
 </script>
 
 <template>

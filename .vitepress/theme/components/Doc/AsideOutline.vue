@@ -1,14 +1,17 @@
-<script setup>
+<script setup lang="ts">
+import { ref, shallowRef } from 'vue';
+import { getHeaders, useActiveAnchor } from 'composable';
 import AsideItem from '@/components/Doc/AsideItem.vue';
 import { onContentUpdated } from 'vitepress';
+import type { Header } from '@/composables/outline';
 
-const headers = shallowRef([]);
+const headers = shallowRef<Header[]>([]);
 
 onContentUpdated(() => {
   headers.value = getHeaders();
 });
 
-const container = ref();
+const container = ref<HTMLElement | null>(null);
 
 useActiveAnchor(container);
 </script>

@@ -5,4 +5,6 @@
 /.vitepress/cache
 /dist
 .env
-package-lock.json
+bun.lock
+/test-results
+/playwright-report

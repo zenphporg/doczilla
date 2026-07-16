@@ -1,5 +1,5 @@
-import { logWithColor } from './scripts/logger.js';
-import { runPullVersions, runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.js';
+import { logWithColor, errorMessage } from './scripts/logger.ts';
+import { runPullVersions, runGenerateVersions, runGenerateSidebar, runGenerateIndex } from './scripts/runner.ts';
 
 async function setupDocs() {
   try {
@@ -10,7 +10,7 @@ async function setupDocs() {
 
     logWithColor('Setup completed successfully.', 'green');
   } catch (error) {
-    logWithColor(`Error during setup: ${error.message}`, 'red');
+    logWithColor(`Error during setup: ${errorMessage(error)}`, 'red');
   }
 }
 

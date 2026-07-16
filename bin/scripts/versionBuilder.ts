@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { logWithColor } from './logger.js';
+import { logWithColor, errorMessage } from './logger.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(__dirname, '../../', 'src');
@@ -33,11 +33,11 @@ async function generateVersions() {
     await fs.writeFile(path.join(__dirname, '../../', '.vitepress/theme/data', 'versions.js'), versionsContent);
     logWithColor('Versions file generated successfully.', 'green');
   } catch (error) {
-    logWithColor(`Error generating versions: ${error.message}`, 'red');
+    logWithColor(`Error generating versions: ${errorMessage(error)}`, 'red');
   }
 }
 
-async function isVersionDirectory(filePath, file) {
+async function isVersionDirectory(filePath: string, file: string) {
   try {
     const stats = await fs.stat(filePath);
     return stats.isDirectory() && /^\d+\.\d+$/.test(file);

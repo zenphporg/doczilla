@@ -1,20 +1,32 @@
-<script setup>
-import { MeiliSearch } from 'meilisearch';
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, watchEffect } from 'vue';
+import { useData, useRouter } from 'vitepress';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+  Dialog,
+  DialogPanel,
+  TransitionChild,
+  TransitionRoot,
+} from '@headlessui/vue';
+import { Meilisearch } from 'meilisearch';
+import type { SearchRecord, SearchVersionGroup, ThemeConfig } from '@/types';
 
-const props = defineProps({
-  open: Boolean,
-});
+defineProps<{ open?: boolean }>();
 
-const host = ref('');
-const apiKey = ref('');
-const indexName = ref('');
+const { theme } = useData<ThemeConfig>();
 
-const { theme } = useData();
+const options = theme.value.search.options;
+const host = ref(options?.host ?? '');
+const apiKey = ref(options?.apiKey ?? '');
+const indexName = ref(options?.indexName ?? '');
 
-const emit = defineEmits(['close']);
+const emit = defineEmits<{ close: [] }>();
 const router = useRouter();
 
-const onEscapeKeyDown = (event) => {
+const onEscapeKeyDown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     handleClose();
   }
@@ -22,15 +34,12 @@ const onEscapeKeyDown = (event) => {
 
 const rawQuery = ref('');
 const query = computed(() => rawQuery.value.toLowerCase().trim());
-const client = ref(null);
-const filteredResults = ref([]);
-
-host.value = theme.value.search.options?.host;
-apiKey.value = theme.value.search.options?.apiKey;
-indexName.value = theme.value.search.options?.indexName;
+const client = ref<Meilisearch | null>(null);
+const filteredResults = ref<SearchVersionGroup[]>([]);
+const minLength = ref(2);
 
 onMounted(() => {
-  client.value = new MeiliSearch({
+  client.value = new Meilisearch({
     host: host.value,
     apiKey: apiKey.value,
   });
@@ -44,43 +53,43 @@ onUnmounted(() => {
 });
 
 watchEffect(async () => {
-  if (query.value.length > 0) {
-    const response = await client.value.index(indexName.value).search(query.value);
-
-    if (response.hits && response.hits.length > 0) {
-      const results = response.hits.map((hit) => hit);
-
-      const grouped = results.reduce((acc, item) => {
-        const versionKey = item.version || 'unknown';
-        const categoryKey = item.category || 'Uncategorized';
-
-        if (!acc[versionKey]) acc[versionKey] = {};
-        if (!acc[versionKey][categoryKey]) acc[versionKey][categoryKey] = [];
-
-        acc[versionKey][categoryKey].push(item);
-        return acc;
-      }, {});
-
-      filteredResults.value = Object.entries(grouped)
-        .sort(([versionA], [versionB]) => versionB.localeCompare(versionA))
-        .map(([version, categories]) => {
-          return {
-            version,
-            categories: Object.entries(categories)
-              .sort(([catA], [catB]) => catA.localeCompare(catB))
-              .map(([category, items]) => {
-                return {
-                  category,
-                  items: items.sort((a, b) => a.id - b.id),
-                };
-              }),
-          };
-        });
-    }
+  if (!client.value || query.value.length === 0) {
+    filteredResults.value = [];
+    return;
   }
+
+  const response = await client.value.index<SearchRecord>(indexName.value).search(query.value);
+
+  if (!response.hits || response.hits.length === 0) {
+    filteredResults.value = [];
+    return;
+  }
+
+  const grouped = response.hits.reduce<Record<string, Record<string, SearchRecord[]>>>((acc, item) => {
+    const versionKey = item.version || 'unknown';
+    const categoryKey = item.category || 'Uncategorized';
+
+    acc[versionKey] ??= {};
+    acc[versionKey][categoryKey] ??= [];
+    acc[versionKey][categoryKey].push(item);
+
+    return acc;
+  }, {});
+
+  filteredResults.value = Object.entries(grouped)
+    .sort(([versionA], [versionB]) => versionB.localeCompare(versionA))
+    .map(([version, categories]) => ({
+      version,
+      categories: Object.entries(categories)
+        .sort(([catA], [catB]) => catA.localeCompare(catB))
+        .map(([category, items]) => ({
+          category,
+          items: items.sort((a, b) => a.id - b.id),
+        })),
+    }));
 });
 
-const truncateString = (str) => {
+const truncateString = (str: string) => {
   if (str.length <= 59) {
     return str;
   }
@@ -88,13 +97,14 @@ const truncateString = (str) => {
 };
 
 const handleClose = () => {
-  open.value = false;
+  // `open` is a prop owned by Search.vue; emitting close is what actually shuts the
+  // dialog. (This used to assign `open.value`, which silently hit window.open.)
   rawQuery.value = '';
   filteredResults.value = [];
   emit('close');
 };
 
-const onSelect = (item) => {
+const onSelect = (item: SearchRecord) => {
   handleClose();
   rawQuery.value = '';
   filteredResults.value = [];
@@ -112,10 +122,10 @@ const onSelect = (item) => {
         leave="ease-in duration-200"
         leave-from="opacity-100"
         leave-to="opacity-0">
-        <div class="fixed inset-0 z-30 backdrop-blur transition-opacity bg-surface-400/50 dark:bg-surface-600/50" />
+        <div class="fixed inset-0 z-30 transition-opacity backdrop-blur bg-surface-400/50 dark:bg-surface-600/50" />
       </TransitionChild>
 
-      <div class="overflow-y-auto fixed inset-0 z-40 p-4 w-screen sm:p-6 md:p-20">
+      <div class="fixed inset-0 z-40 w-screen p-4 overflow-y-auto sm:p-6 md:p-20">
         <TransitionChild
           as="template"
           enter="ease-out duration-300"
@@ -125,7 +135,7 @@ const onSelect = (item) => {
           leave-from="opacity-100 scale-100"
           leave-to="opacity-0 scale-95">
           <DialogPanel
-            class="overflow-hidden mx-auto max-w-xl bg-white rounded-md divide-y ring-1 ring-black ring-opacity-5 shadow-2xl transition-all transform divide-surface-100 dark:bg-surface-950 dark:divide-surface-600">
+            class="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y rounded-md shadow-2xl ring-1 ring-black ring-opacity-5 divide-surface-100 dark:bg-surface-950 dark:divide-surface-600">
             <Combobox @update:modelValue="onSelect">
               <div class="relative">
                 <i
@@ -140,13 +150,13 @@ const onSelect = (item) => {
               <ComboboxOptions
                 v-if="filteredResults.length > 0"
                 static
-                class="overflow-y-auto p-4 pb-2 space-y-4 max-h-80 transform-gpu scroll-py-10 scroll-pb-2">
+                class="p-4 pb-2 space-y-4 overflow-y-auto max-h-80 transform-gpu scroll-py-10 scroll-pb-2">
                 <template v-for="(group, index) in filteredResults" :key="index">
                   <li v-for="(categoryGroup, catIndex) in group.categories" :key="catIndex">
                     <h2 class="text-sm font-semibold text-primary-600">
                       {{ categoryGroup.category }}
                     </h2>
-                    <ul class="-mx-4 mt-2 text-sm text-surface-700">
+                    <ul class="mt-2 -mx-4 text-sm text-surface-700">
                       <ComboboxOption
                         v-for="(item, itemIndex) in categoryGroup.items"
                         :key="itemIndex"
@@ -183,7 +193,7 @@ const onSelect = (item) => {
                               <span>v{{ item.version }}</span>
                             </div>
                           </div>
-                          <div class="flex flex-shrink-0 justify-end items-center">
+                          <div class="flex items-center justify-end flex-shrink-0">
                             <svg :class="[active ? 'block' : 'hidden']" width="20" height="20" viewBox="0 0 20 20">
                               <g
                                 stroke="currentColor"
@@ -204,7 +214,7 @@ const onSelect = (item) => {
                 </template>
               </ComboboxOptions>
 
-              <div v-if="rawQuery === '?'" class="px-6 py-14 text-sm text-center sm:px-14">
+              <div v-if="rawQuery === '?'" class="px-6 text-sm text-center py-14 sm:px-14">
                 <i
                   class="icon-[heroicons--lifebuoy] w-10 h-10 mx-auto text-surface-600 dark:text-surface-400"
                   aria-hidden="true" />
@@ -216,7 +226,7 @@ const onSelect = (item) => {
 
               <div
                 v-if="query !== '' && query.length > minLength && rawQuery !== '?' && filteredResults.length === 0"
-                class="px-6 py-14 text-sm text-center sm:px-14">
+                class="px-6 text-sm text-center py-14 sm:px-14">
                 <i
                   class="icon-[heroicons--exclamation-triangle] w-10 h-10 mx-auto text-surface-600 dark:text-surface-400"
                   aria-hidden="true" />
@@ -226,8 +236,8 @@ const onSelect = (item) => {
 
               <div
                 class="flex items-center px-4 py-2.5 w-full text-xs text-gray-500/80 bg-surface-50 dark:bg-surface-800 dark:text-surface-400">
-                <div class="flex justify-between items-center w-full">
-                  <div class="flex justify-start items-center">
+                <div class="flex items-center justify-between w-full">
+                  <div class="flex items-center justify-start">
                     <kbd
                       class="kbd flex items-center text-gray-500/60 dark:text-surface-400 justify-center mr-1 p-[3px] rounded-[3px]">
                       <svg width="15" height="15" viewBox="0 0 24 24" aria-label="Enter key">
@@ -273,7 +283,7 @@ const onSelect = (item) => {
                     </kbd>
                     to close
                   </div>
-                  <div class="flex justify-end items-center">
+                  <div class="flex items-center justify-end">
                     powered by
                     <svg
                       width="110"

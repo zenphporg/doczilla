@@ -1,5 +1,7 @@
-<script setup>
-const { theme } = useData();
+<script setup lang="ts">
+import { useData } from 'vitepress';
+import type { ThemeConfig } from '@/types';
+const { theme } = useData<ThemeConfig>();
 
 const copyright = theme.value.copyright;
 
