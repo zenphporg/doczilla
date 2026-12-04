@@ -1,5 +1,16 @@
 # Release Notes
 
+## [1.1.2](https://github.com/zenphporg/doczilla/compare/v1.1.1...v1.1.2) (2026-12-03)
+
+### Code Refactoring
+
+* update node version ([3a2ebe7](https://github.com/zenphporg/doczilla/commit/3a2ebe7a39776ed0420d87fbbf94eca272f1824d))
+
+### Maintenance
+
+* fix workflow node version ([53dfc10](https://github.com/zenphporg/doczilla/commit/53dfc102d37a20cdb10b5b8c7653a9972fe214e6))
+* update deps ([c1177ea](https://github.com/zenphporg/doczilla/commit/c1177eaf87856ffd9c48e0bb900136f0391d9a3e))
+
 ## [1.1.1](https://github.com/zenphporg/doczilla/compare/v1.1.0...v1.1.1) (2026-07-16)
 
 
