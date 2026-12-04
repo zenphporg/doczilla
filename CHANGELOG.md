@@ -1,5 +1,13 @@
 # Release Notes
 
+# [1.2.0](https://github.com/zenphporg/doczilla/compare/v1.1.2...v1.2.0) (2026-12-04)
+
+* Merge branch 'main' of github.com:zenphporg/doczilla ([bcfffeb](https://github.com/zenphporg/doczilla/commit/bcfffeb957380e6afc37d109e17d40579c2ba6c9))
+
+### Features
+
+* build search from the rendered site, scoped to the reader's version ([2f02715](https://github.com/zenphporg/doczilla/commit/2f027151f2db197f562baea45c6f4d7e8e118fb0))
+
 ## [1.1.2](https://github.com/zenphporg/doczilla/compare/v1.1.1...v1.1.2) (2026-12-03)
 
 ### Code Refactoring
