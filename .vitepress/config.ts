@@ -9,6 +9,8 @@ const defaultVersion =
   versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : 'main';
 
 import viteConfig from '../vite.config.ts';
+import { searchMeta } from './search-meta.ts';
+import { searchIndexDevServer } from './search-dev.ts';
 
 export default defineConfigWithTheme({
   title: 'Docs Starter',
@@ -16,7 +18,8 @@ export default defineConfigWithTheme({
   base: '/',
   cleanUrls: true,
   srcDir: './src',
-  outDir: './dist',
+  // webhook.sh builds into a staging folder and swaps it in only once search has succeeded.
+  outDir: process.env.DOCZILLA_OUT_DIR || './dist',
   markdown: {
     lineNumbers: true,
     image: {
@@ -50,6 +53,8 @@ export default defineConfigWithTheme({
     },
   },
   ignoreDeadLinks: true,
+  // Frontmatter the search scraper needs but the page does not render: see search-meta.ts.
+  transformHead: ({ pageData }) => searchMeta(pageData.relativePath, pageData.frontmatter),
   themeConfig: {
     logo: {
       light: '/logo.svg',
@@ -88,6 +93,7 @@ export default defineConfigWithTheme({
   },
   vite: {
     ...viteConfig,
+    plugins: [...(viteConfig.plugins ?? []), searchIndexDevServer()],
   },
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.bunny.net' }],

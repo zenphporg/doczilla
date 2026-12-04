@@ -12,23 +12,26 @@
     "fix": "bunx lint-staged",
     "setup": "node ./bin/setup.ts",
     "prebuild": "node ./bin/prebuild.ts",
-    "build:search": "node ./bin/tasks.ts search",
+    "postbuild": "node ./bin/tasks.ts scrape --push",
+    "scrape": "node ./bin/tasks.ts scrape",
     "build:versions": "node ./bin/tasks.ts versions",
     "build:sidebar": "node ./bin/tasks.ts sidebar",
     "pull:docs": "node ./bin/tasks.ts pull",
     "typecheck": "vue-tsc --noEmit",
     "test": "playwright test",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "test:unit": "vitest run",
+    "fixtures:search": "node ./tests/unit/fixtures/search/build.ts"
   },
   "dependencies": {
     "@headlessui/vue": "^1.7.23",
     "@iconify-json/heroicons": "^1.2.3",
     "@iconify-json/heroicons-solid": "^1.2.1",
     "express": "^5.3.0",
-    "fuse.js": "^7.5.0",
     "lodash": "^4.18.1",
     "meilisearch": "^0.63.0",
+    "minisearch": "^7.2.0",
     "vue": "^3.5.46"
   },
   "devDependencies": {
@@ -56,11 +59,14 @@
     "mark.js": "^8.11.1",
     "markdown-it-anchor": "^10.1.0",
     "markdown-it-container": "^4.0.0",
+    "node-html-parser": "^9.0.10",
     "prettier": "^3.10.1",
     "semantic-release": "^26.0.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
     "vitepress": "^1.6.4",
+    "vitest": "^3.2.4",
     "vue-tsc": "^3.3.14"
   },
   "postcss": {

@@ -22,6 +22,14 @@
       "composable": [".vitepress/theme/composables/index.ts"]
     }
   },
-  "include": [".vitepress/**/*.ts", ".vitepress/**/*.vue", "tests/**/*.ts", "bin/**/*.ts", "*.ts"],
+  "include": [
+    ".vitepress/**/*.ts",
+    ".vitepress/**/*.vue",
+    "tests/**/*.ts",
+    // globs skip dot-directories, so the search fixture site's config is named explicitly
+    "tests/unit/fixtures/search/.vitepress/**/*.ts",
+    "bin/**/*.ts",
+    "*.ts"
+  ],
   "exclude": ["node_modules", "dist", ".vitepress/cache", "src"]
 }

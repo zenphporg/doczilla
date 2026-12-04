@@ -4,15 +4,21 @@
 .idea
 /.vitepress/cache
 /dist
+/.dist-next
+/.dist-prev
 .env
 bun.lock
 /test-results
 /playwright-report
 
+# The search fixture site's build scratch; only its html/ output is committed.
+/tests/unit/fixtures/search/.build
+/tests/unit/fixtures/search/.vitepress/cache
+/tests/unit/fixtures/search/.e2e-*
+
 # Generated from the docs pulled in by pull:docs — rebuilt fresh on every deploy.
 /.vitepress/theme/data/versions.ts
 /.vitepress/theme/data/sidebar.ts
-/.vitepress/theme/data/search.json
 
 # Claude Code working notes — not part of the package.
 /CLAUDE.md

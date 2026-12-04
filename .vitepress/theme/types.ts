@@ -70,25 +70,50 @@ export interface ThemeConfig {
   };
 }
 
-/** One section of a page, as emitted by bin/scripts/searchBuilder.js into search.json. */
+/**
+ * One heading section of a built page, as bin/scripts/scraper writes it to
+ * dist/search/<version>.json and pushes it to Meilisearch.
+ */
 export interface SearchRecord {
-  id: number;
+  /** sha1(version, page URL, anchor): stable while the section exists, whatever its text. */
+  id: string;
+  /** sha1 of every other field: changes exactly when the indexed text does. */
+  hash: string;
+  /** The page's first path segment: '2.0', 'demo'. */
+  version: string;
+  /** Frontmatter `category`; '' when the page has none. */
+  category: string;
+  /** The page's h1. */
   title: string;
-  category: string;
-  version: string;
-  header: string;
-  slug: string;
-  content: string;
+  /** [title, h2, h3] down to this section; [title] for the intro before the first h2. */
+  hierarchy: string[];
+  /** The heading's id attribute; '' for the intro. */
+  anchor: string;
+  /** The page URL as the site serves it, plus '#anchor' when there is one. */
   url: string;
+  /** Prose, list items, table cells and container bodies, whitespace-collapsed. */
+  content: string;
+  /** Code block text, kept apart so it can rank lower. */
+  code: string;
+  /** Frontmatter `tags`. */
+  tags: string[];
+  level: 1 | 2 | 3;
 }
 
-/** Search hits grouped for display: version → category → sections. */
-export interface SearchCategoryGroup {
-  category: string;
-  items: SearchRecord[];
-}
-
-export interface SearchVersionGroup {
+/** A search result as the result list shows it, whichever engine found it. */
+export interface SearchHit {
+  id: string;
+  url: string;
   version: string;
-  categories: SearchCategoryGroup[];
+  /** Category › Page › Section, empty parts left out. */
+  breadcrumb: string[];
+  /** The section's own heading. */
+  heading: string;
+  /** A crop of the matched text, split into plain and highlighted runs. */
+  snippet: SnippetPart[];
+}
+
+export interface SnippetPart {
+  text: string;
+  match: boolean;
 }

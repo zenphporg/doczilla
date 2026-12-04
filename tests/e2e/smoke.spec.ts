@@ -2,30 +2,52 @@ import { test, expect, type Page, type Route } from '@playwright/test';
 import { watchConsole } from './support/console';
 import type { SearchRecord } from '@/types';
 
-const hit = (over: Partial<SearchRecord> = {}): SearchRecord => ({
-  id: 1,
-  title: 'The Atomic Breath',
-  category: 'Unleashing the Beast',
-  version: 'demo',
-  header: 'The Blue Beam',
-  slug: 'the-blue-beam',
-  content: 'Godzilla charges the beam before release.',
-  url: '/demo/the-atomic-breath#the-blue-beam',
-  ...over,
-});
+const hit = (over: Partial<SearchRecord> = {}): SearchRecord & { _formatted: Partial<SearchRecord> } => {
+  const record: SearchRecord = {
+    id: 'a1',
+    hash: 'h1',
+    title: 'The Atomic Breath',
+    category: 'Unleashing the Beast',
+    version: 'demo',
+    hierarchy: ['The Atomic Breath', 'The Blue Beam'],
+    anchor: 'the-blue-beam',
+    content: 'Godzilla charges the beam before release.',
+    code: '',
+    tags: [],
+    level: 2,
+    url: '/demo/the-atomic-breath#the-blue-beam',
+    ...over,
+  };
+
+  return { ...record, _formatted: { content: record.content } };
+};
 
 // Stub Meilisearch at the network layer. Keeps the suite hermetic — no server, no
 // keys, no certificate authority — and makes the zero-results path assertable,
 // which is awkward to trigger reliably against a real index.
-const stubSearch = (page: Page) =>
+const stubSearch = (page: Page, filters: unknown[] = []) =>
   page.route('**/indexes/**/search*', async (route: Route) => {
-    const query = (route.request().postDataJSON()?.q ?? '').toLowerCase();
+    const body = route.request().postDataJSON() ?? {};
+    const query = (body.q ?? '').toLowerCase();
     const hits = query.includes('kaiju')
-      ? [hit(), hit({ id: 2, header: 'The Nuclear Nature', slug: 'the-nuclear-nature' })]
+      ? [
+          hit(),
+          hit({
+            id: 'a2',
+            hierarchy: ['The Atomic Breath', 'The Nuclear Nature'],
+            anchor: 'the-nuclear-nature',
+            url: '/demo/the-atomic-breath#the-nuclear-nature',
+          }),
+        ]
       : [];
 
+    filters.push(body.filter);
     await route.fulfill({ json: { hits, query, estimatedTotalHits: hits.length } });
   });
+
+// These run on the dev server, which searches with whatever SEARCH_TYPE .env sets. The local
+// provider's search is covered by search.spec.ts against the fixture site.
+const meilisearch = process.env.SEARCH_TYPE === 'meilisearch';
 
 // Search.vue renders the trigger button and registers the Cmd+K handler in the same
 // component, so a visible button means the listener is attached. Pressing before
@@ -49,8 +71,11 @@ test('home page renders and Get Started reaches the default version', async ({ p
 });
 
 test('search returns results and selecting one navigates to its anchor', async ({ page }) => {
+  test.skip(!meilisearch, 'SEARCH_TYPE is not meilisearch');
+
   const consoleMessages = watchConsole(page);
-  await stubSearch(page);
+  const filters: unknown[] = [];
+  await stubSearch(page, filters);
 
   await page.goto('/2.0/');
   await openSearch(page);
@@ -59,6 +84,8 @@ test('search returns results and selecting one navigates to its anchor', async (
   const options = page.getByRole('option');
   await expect(options).toHaveCount(2);
   await expect(page.getByText('The Blue Beam')).toBeVisible();
+  // Scoped to the page's version by default.
+  expect(filters.at(-1)).toBe('version = "2.0"');
 
   await options.first().click();
   await expect(page).toHaveURL(/\/demo\/the-atomic-breath#the-blue-beam$/);
@@ -70,6 +97,8 @@ test('search returns results and selecting one navigates to its anchor', async (
 // and the effect only ever wrote `filteredResults`, so a zero-hit query left the
 // previous results on screen. Both shipped from the initial commit.
 test('a query with no matches clears stale results and shows the empty state', async ({ page }) => {
+  test.skip(!meilisearch, 'SEARCH_TYPE is not meilisearch');
+
   const consoleMessages = watchConsole(page);
   await stubSearch(page);
 
@@ -90,13 +119,13 @@ test('a query with no matches clears stale results and shows the empty state', a
 // Unstubbed. This is the one that catches client/server API drift — the kind of
 // break a stub happily sleeps through, like the 0.50 MeiliSearch -> Meilisearch rename.
 test('the live Meilisearch index answers', async ({ page }) => {
-  test.skip(!process.env.SEARCH_HOST || !process.env.SEARCH_KEY, 'no live Meilisearch configured');
+  test.skip(!meilisearch || !process.env.SEARCH_HOST || !process.env.SEARCH_KEY, 'no live Meilisearch configured');
 
   const consoleMessages = watchConsole(page);
 
   await page.goto('/2.0/');
   await openSearch(page);
-  await page.getByPlaceholder('Search ...').fill('godzilla');
+  await page.getByPlaceholder('Search ...').fill('doczilla');
 
   await expect(page.getByRole('option').first()).toBeVisible();
 

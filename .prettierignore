@@ -2,3 +2,6 @@ CHANGELOG.md
 package-lock.json
 LICENSE.md
 CONTRIBUTING.md
+# Search fixtures: the pages must stay byte-exact, the html is generated.
+tests/unit/fixtures/search/src
+tests/unit/fixtures/search/html

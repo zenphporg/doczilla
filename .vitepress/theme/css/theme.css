@@ -18,6 +18,9 @@
    sweep up build output. Name them explicitly. */
 @source "../";
 @source "../../../src/**/*.{md,svg}";
+/* Automatic detection also sweeps the repo root, which would pull the search test
+   fixtures' pages and HTML into the site's CSS. */
+@source not "../../../tests";
 
 @theme {
   /* Semantic palette. Every family is an alias onto a stock Tailwind palette — v4 ships
