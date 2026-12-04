@@ -1,5 +1,11 @@
 # Release Notes
 
+## [1.2.1](https://github.com/zenphporg/doczilla/compare/v1.2.0...v1.2.1) (2026-12-04)
+
+### Bug Fixes
+
+* remove error css ([f96f8b5](https://github.com/zenphporg/doczilla/commit/f96f8b5937dd312b4cbcddee2c13bc3c72652302))
+
 # [1.2.0](https://github.com/zenphporg/doczilla/compare/v1.1.2...v1.2.0) (2026-12-04)
 
 * Merge branch 'main' of github.com:zenphporg/doczilla ([bcfffeb](https://github.com/zenphporg/doczilla/commit/bcfffeb957380e6afc37d109e17d40579c2ba6c9))
