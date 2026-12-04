@@ -151,8 +151,6 @@
     --dz-code-link-color: var(--color-info-600);
     --dz-code-link-color-hover: var(--color-info-700);
     --dz-code-bg: var(--color-info-50);
-    --dz-code-block-divider-color: lch(var());
-    --dz-code-line-number-color: lch(var());
 
     --dz-code-tab-divider: color-mix(in oklab, var(--color-neutral-400) 40%, transparent);
     --dz-code-tab-text-color: var(--color-gray-200);
@@ -583,7 +581,12 @@
   }
 
   .content [class*="language-"] code .diff.remove::before {
-    @apply content-["-"] text-red-300 dark:text-red-400;
+    @apply content-["-"] text-red-300;
+  }
+
+  /* dark: cannot follow a pseudo-element (it compiles to ::before:where()), so dark mode is its own rule. */
+  html.dark .content [class*="language-"] code .diff.remove::before {
+    @apply text-red-400;
   }
 
   .content [class*="language-"] code .diff.add {
@@ -591,7 +594,12 @@
   }
 
   .content [class*="language-"] code .diff.add::before {
-    @apply content-["+"] text-green-300 dark:text-green-400;
+    @apply content-["+"] text-green-300;
+  }
+
+  /* dark: cannot follow a pseudo-element (it compiles to ::before:where()), so dark mode is its own rule. */
+  html.dark .content [class*="language-"] code .diff.add::before {
+    @apply text-green-400;
   }
 
   .content div[class*="language-"].line-numbers-mode {
