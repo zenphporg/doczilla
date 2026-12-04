@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { logWithColor, errorMessage } from './logger.ts';
+import { compareVersions, isVersionName } from '../../.vitepress/version-names.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(__dirname, '../../', 'src');
@@ -19,15 +20,12 @@ async function generateVersions() {
           return null;
         })
       )
-    ).filter(Boolean);
+    ).filter((file): file is string => file !== null);
 
-    const baseVersions = versionDirs
-      .sort()
-      .reverse()
-      .map((version) => ({
-        text: version,
-        link: `/${version}/`,
-      }));
+    const baseVersions = versionDirs.sort(compareVersions).map((version) => ({
+      text: version,
+      link: `/${version}/`,
+    }));
 
     // Emitted as .ts and annotated, so vue-tsc fails if this ever drifts from the theme's
     // Version type. `../types` is relative on purpose — the @ alias is not resolvable by
@@ -46,7 +44,7 @@ async function generateVersions() {
 async function isVersionDirectory(filePath: string, file: string) {
   try {
     const stats = await fs.stat(filePath);
-    return stats.isDirectory() && /^\d+\.\d+$/.test(file);
+    return stats.isDirectory() && isVersionName(file);
   } catch {
     return false;
   }

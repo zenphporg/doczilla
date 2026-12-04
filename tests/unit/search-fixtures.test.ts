@@ -327,6 +327,16 @@ describe('demo: a version directory that is not a number', () => {
   });
 });
 
+describe('8.x: a version named by its major only', () => {
+  test('renders a doc page with its sections', () => {
+    const html = content('8.x/index');
+
+    expect(html).toMatch(/<h1>Major Version Home<\/h1><p>[^<]*sneezewort/);
+    expect(ids(html, 'h2')).toEqual(['major-section']);
+    expect(ids(section(html, 'major-section'), 'h3')).toEqual(['major-detail']);
+  });
+});
+
 describe('pages a walker of dist/ meets that are not docs', () => {
   test.each(['index', 'maintenance', '404'])('%s.html has no .content wrapper', (name) => {
     // The class token in any position, not the theme's exact class string.
@@ -388,6 +398,10 @@ describe('docsearch meta tags', () => {
 
   test('a non-numeric version directory is still a version', () => {
     expect(meta('demo/index', 'version')).toEqual(['demo']);
+  });
+
+  test('a major-only version directory (8.x) is a version', () => {
+    expect(meta('8.x/index', 'version')).toEqual(['8.x']);
   });
 
   test('root pages have no version', () => {

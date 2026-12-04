@@ -29,7 +29,7 @@ A VitePress starter kit for Tailwind enthusiasts.
    ```
 
    Set `REPO_URL` to your docs repository and `DOC_VERSIONS` to the branches to publish, for
-   example `["1.0", "2.0"]`. Leave `SEARCH_TYPE=local` unless you use Meilisearch.
+   example `["1.0", "2.0"]`, or `["1.x", "2.x"]` for docs versioned by major only. Leave `SEARCH_TYPE=local` unless you use Meilisearch.
 
 3. Pull your docs and generate the sidebar and version list:
 

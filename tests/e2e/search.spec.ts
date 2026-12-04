@@ -89,6 +89,22 @@ test('a non-numeric version directory scopes the same way', async ({ page }) => 
   await expect(headingOf(options.first())).toHaveText('Installation');
 });
 
+test('a major-only version directory (8.x) scopes the same way', async ({ page }) => {
+  await page.goto('/8.x/');
+  let options = await search(page, 'butterbur');
+
+  await expect(page.getByTestId('search-scope')).toContainText('Searching v8.x');
+  await expect(headingOf(options.first())).toHaveText('Major detail');
+
+  await page.goto('/9.0/');
+  options = await search(page, 'butterbur');
+
+  await expect(page.getByText('No results found')).toBeVisible();
+  await page.getByLabel('All versions').check();
+  await expect(headingOf(options.first())).toHaveText('Major detail');
+  await expect(options.first()).toContainText('v8.x');
+});
+
 test('pages kept out of the index never appear', async ({ page }) => {
   await page.goto('/9.0/');
   // rosebay is only on readme.md, which search-meta.ts marks docsearch:index=false.

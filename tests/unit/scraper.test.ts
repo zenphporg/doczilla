@@ -50,7 +50,7 @@ describe('which pages are indexed', () => {
     const skipped = site.pages.filter((page) => !page.indexed).map((page) => page.url);
 
     expect(indexed.sort()).toEqual(
-      ['/9.0/', '/9.0/code', '/9.0/components', '/9.0/containers', '/9.0/no-sections', '/demo/'].sort()
+      ['/8.x/', '/9.0/', '/9.0/code', '/9.0/components', '/9.0/containers', '/9.0/no-sections', '/demo/'].sort()
     );
     expect(skipped.sort()).toEqual(['/', '/9.0/readme', '/maintenance']);
   });
@@ -63,6 +63,13 @@ describe('which pages are indexed', () => {
   test('versions come from the docsearch:version meta, numeric or not', () => {
     expect(records('/9.0/').every((r) => r.version === '9.0')).toBe(true);
     expect(records('/demo/').every((r) => r.version === 'demo')).toBe(true);
+    expect(records('/8.x/').every((r) => r.version === '8.x')).toBe(true);
+  });
+
+  test('a major-only version (8.x) is scraped like any other', () => {
+    expect(records('/8.x/').map((r) => r.anchor)).toEqual(['', 'major-section', 'major-detail']);
+    expect(record('/8.x/#major-detail').url).toBe('/8.x/#major-detail');
+    expect(record('/8.x/#major-detail').content).toContain('butterbur');
   });
 });
 
@@ -244,7 +251,8 @@ describe('links', () => {
   });
 
   test('pages nothing links to are reported', () => {
-    expect(site.orphans).toEqual(['/9.0/no-sections']);
+    // 8.x's one page links only to itself, and the version picker navigates in script, not through an <a>.
+    expect(site.orphans).toEqual(['/8.x/', '/9.0/no-sections']);
   });
 
   test.each([
@@ -313,8 +321,8 @@ describe('writer', () => {
     await fs.writeFile(path.join(out, 'stale.json'), '[]');
     await writeIndex(byVersion(site), out);
 
-    expect((await fs.readdir(out)).sort()).toEqual(['9.0.json', 'demo.json', 'versions.json']);
-    expect(JSON.parse(await fs.readFile(path.join(out, 'versions.json'), 'utf8'))).toEqual(['9.0', 'demo']);
+    expect((await fs.readdir(out)).sort()).toEqual(['8.x.json', '9.0.json', 'demo.json', 'versions.json']);
+    expect(JSON.parse(await fs.readFile(path.join(out, 'versions.json'), 'utf8'))).toEqual(['8.x', '9.0', 'demo']);
 
     const nine = JSON.parse(await fs.readFile(path.join(out, '9.0.json'), 'utf8')) as SearchRecord[];
 
@@ -394,7 +402,7 @@ describe('awkward sites', () => {
     const result = await fromDist(dir);
 
     expect(pageKey('/9.0/upgrade-9.1', '/', '/')).toBe('/9.0/upgrade-9.1');
-    expect(result.orphans).toEqual(['/9.0/no-sections']);
+    expect(result.orphans).toEqual(['/8.x/', '/9.0/no-sections']);
   });
 
   test('a link without the trailing slash is not dead', () => {
@@ -423,7 +431,14 @@ describe('awkward sites', () => {
     await fs.writeFile(path.join(out, 'old.json'), '[]');
     await writeIndex(byVersion(site), out);
 
-    expect((await fs.readdir(out)).sort()).toEqual(['9.0.json', 'demo.json', 'keep', 'notes.txt', 'versions.json']);
+    expect((await fs.readdir(out)).sort()).toEqual([
+      '8.x.json',
+      '9.0.json',
+      'demo.json',
+      'keep',
+      'notes.txt',
+      'versions.json',
+    ]);
   });
 });
 

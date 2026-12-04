@@ -14,7 +14,11 @@ export default {
   cacheDir: './.vitepress/cache',
   themeConfig: {
     ...site.themeConfig,
-    versions: [{ text: '9.0', link: '/9.0/' }],
+    // 8.x is a version named by its major only; 9.0 stays the default as the newer one.
+    versions: [
+      { text: '9.0', link: '/9.0/' },
+      { text: '8.x', link: '/8.x/' },
+    ],
     defaults: { version: '9.0', page: '/' },
     // no-sections is left out on purpose: it is the page only a crawl of the files finds.
     sidebar: {
@@ -30,6 +34,7 @@ export default {
           ],
         },
       ],
+      '/8.x/': [{ text: 'Major', items: [{ text: 'Major home', link: '/8.x/' }] }],
       '/demo/': [{ text: 'Demo', items: [{ text: 'Demo home', link: '/demo/' }] }],
     },
     // Always local for the committed HTML. The search e2e site (tests/e2e/support/search-site.ts)

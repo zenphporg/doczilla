@@ -4,13 +4,12 @@ import MarkdownItContainer from 'markdown-it-container';
 import type Token from 'markdown-it/lib/token.mjs';
 import { versions } from './theme/data/versions.ts';
 import { sidebar } from './theme/data/sidebar.ts';
-
-const defaultVersion =
-  versions.length > 0 ? versions.reduce((max, v) => (v.text > max ? v.text : max), versions[0].text) : 'main';
-
 import viteConfig from '../vite.config.ts';
 import { searchMeta } from './search-meta.ts';
+import { newestVersion } from './version-names.ts';
 import { searchIndexDevServer } from './search-dev.ts';
+
+const defaultVersion = newestVersion(versions.map((v) => v.text)) ?? 'main';
 
 export default defineConfigWithTheme({
   title: 'Docs Starter',
