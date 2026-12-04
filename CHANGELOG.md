@@ -1,5 +1,11 @@
 # Release Notes
 
+## [1.2.2](https://github.com/zenphporg/doczilla/compare/v1.2.1...v1.2.2) (2026-12-04)
+
+### Bug Fixes
+
+* accept major-only docs version folders (1.x) ([9cada24](https://github.com/zenphporg/doczilla/commit/9cada24161695e81670341b15ba342879b4ebd23))
+
 ## [1.2.1](https://github.com/zenphporg/doczilla/compare/v1.2.0...v1.2.1) (2026-12-04)
 
 ### Bug Fixes
