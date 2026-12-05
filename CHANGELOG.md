@@ -1,5 +1,11 @@
 # Release Notes
 
+## [1.3.1](https://github.com/zenphporg/doczilla/compare/v1.3.0...v1.3.1) (2026-12-05)
+
+### Bug Fixes
+
+* land anchor jumps with the heading's top border just under the header ([c72c6f8](https://github.com/zenphporg/doczilla/commit/c72c6f8119cc185590ead6a1b212ac5d47e45e38))
+
 # [1.3.0](https://github.com/zenphporg/doczilla/compare/v1.2.2...v1.3.0) (2026-12-05)
 
 ### Code Style Adjustments
