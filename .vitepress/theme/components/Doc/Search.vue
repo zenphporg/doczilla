@@ -31,6 +31,10 @@ onKeyStroke('/', (event) => {
   }
 });
 
+// LocalSearchBox starts loading its index on the way to the button; MeilisearchBox has none.
+const box = ref<{ warm?: () => void } | null>(null);
+const warm = () => box.value?.warm?.();
+
 const handleClose = () => {
   showSearch.value = false;
 };
@@ -38,7 +42,7 @@ const handleClose = () => {
 
 <template>
   <div class="ml-0">
-    <SearchButton @click="showSearch = true" />
-    <component :is="SearchBox" :open="showSearch" @close="handleClose" />
+    <SearchButton @click="showSearch = true" @pointerenter="warm" @focusin="warm" />
+    <component :is="SearchBox" ref="box" :open="showSearch" @close="handleClose" />
   </div>
 </template>

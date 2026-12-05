@@ -115,6 +115,18 @@ const loadScope = async () => {
   }
 };
 
+// The dialog waits for the index. Shown while the index was still loading, it opened at full
+// height on the loading notice and then shrank to fit (the first open after a deploy, before the
+// browser has the new index). Once up, it stays up while "All versions" loads the others.
+const shown = ref(false);
+
+// Fetching and indexing a version takes a moment: start it when the reader heads for the box.
+const warm = () => {
+  engine(version.value).catch(() => {});
+};
+
+defineExpose({ warm });
+
 watch(
   () => [props.open, version.value, allVersions.value] as const,
   ([open]) => {
@@ -123,6 +135,17 @@ watch(
     }
   },
   { immediate: true }
+);
+
+watch(
+  () => [props.open, loading.value] as const,
+  ([open, busy]) => {
+    if (!open) {
+      shown.value = false;
+    } else if (!busy) {
+      shown.value = true;
+    }
+  }
 );
 
 const hits = computed<SearchHit[]>(() => {
@@ -151,7 +174,7 @@ const onSelect = (hit: SearchHit) => {
   <SearchDialog
     v-model:query="query"
     v-model:all-versions="allVersions"
-    :open="open"
+    :open="shown"
     :hits="hits"
     :version="version"
     :loading="loading"
