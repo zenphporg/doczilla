@@ -126,7 +126,7 @@
   /* Layout primitives carried over from tailwind.config.js */
   --grid-template-columns-large: minmax(min-content, 18rem) 1fr;
   --grid-template-columns-small: 0 100%;
-  --grid-template-columns-outline: 1fr minmax(min-content, 18rem);
+  --grid-template-columns-outline: minmax(0, 1fr) 16rem;
   --grid-template-columns-noline: minmax(0, 991px) 0;
 
   --grid-template-rows-layout: auto 1fr auto;

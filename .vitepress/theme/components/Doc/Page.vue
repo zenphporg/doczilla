@@ -27,7 +27,7 @@ const shouldShowPrevNext = computed(() => {
 </script>
 <template>
   <div class="grid grid-cols-noline xl:grid-cols-outline grid-rows-content">
-    <div class="z-10 col-start-1 col-end-2 row-start-1 row-end-2 px-10 py-10 content max-w-none">
+    <div class="z-10 col-start-1 col-end-2 row-start-1 row-end-2 px-6 py-10 content max-w-none">
       <Content />
     </div>
     <div class="col-start-2 col-end-3 row-start-1 row-end-3">
