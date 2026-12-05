@@ -15,6 +15,7 @@ const currentLink = computed(() => {
 <template>
   <a
     :href="item.link"
+    :aria-current="currentLink ? 'page' : undefined"
     class="flex items-start py-1 pl-4 text-sm border-l"
     :class="[
       currentLink
