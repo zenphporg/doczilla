@@ -1,5 +1,11 @@
 # Release Notes
 
+## [1.3.2](https://github.com/zenphporg/doczilla/compare/v1.3.1...v1.3.2) (2026-12-05)
+
+### Bug Fixes
+
+* open the local search dialog only once its index has loaded ([824890f](https://github.com/zenphporg/doczilla/commit/824890f3180f7ea327943bbcad63aa6fe514edfe))
+
 ## [1.3.1](https://github.com/zenphporg/doczilla/compare/v1.3.0...v1.3.1) (2026-12-05)
 
 ### Bug Fixes
