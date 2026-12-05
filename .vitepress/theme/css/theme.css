@@ -295,6 +295,23 @@
   }
 }
 
+/* An anchor jump (outline, [[toc]], search hit, a #hash in the URL) lands a heading's top edge
+   just under the header: VitePress scrolls to its bottom minus the heading's padding-top. The
+   height is the header (3.3rem) plus the H2's padding-top (1.5rem), less 1px so the H2's top
+   border hides under the header's own. */
+.doc-scroll-offset {
+  @apply fixed top-0 left-0 w-0 h-[calc(4.8rem-1px)] invisible pointer-events-none;
+}
+
+/* The same landing for the browser's own jump, when a page loads with a #hash. */
+.content h2[id] {
+  scroll-margin-top: calc(3.3rem - 1px);
+}
+
+.content h3[id] {
+  scroll-margin-top: calc(4.8rem - 1px);
+}
+
 /* Prose styling for rendered markdown (.content) — hand-written, no typography plugin. */
 @layer components {
   .content h1,

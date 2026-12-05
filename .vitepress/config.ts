@@ -52,6 +52,8 @@ export default defineConfigWithTheme({
     },
   },
   ignoreDeadLinks: true,
+  // anchor jumps land each heading's top border at the header's bottom edge (see .doc-scroll-offset)
+  scrollOffset: { selector: '.doc-scroll-offset', padding: 0 },
   // Frontmatter the search scraper needs but the page does not render: see search-meta.ts.
   transformHead: ({ pageData }) => searchMeta(pageData.relativePath, pageData.frontmatter),
   themeConfig: {

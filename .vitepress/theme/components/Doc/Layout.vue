@@ -49,4 +49,6 @@ watch(() => router.route.path, (newPath) => {
   </div>
 
   <ScrollTop />
+  <!-- where an anchor jump lands: config.ts scrollOffset reads this box's bottom edge -->
+  <div class="doc-scroll-offset" aria-hidden="true" />
 </template>
