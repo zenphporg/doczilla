@@ -1,5 +1,15 @@
 # Release Notes
 
+# [1.3.0](https://github.com/zenphporg/doczilla/compare/v1.2.2...v1.3.0) (2026-12-05)
+
+### Code Style Adjustments
+
+* narrow the outline column to 16rem and trim the doc column's side padding ([16335c7](https://github.com/zenphporg/doczilla/commit/16335c7b64ddc4e27c72b75576cead4ff8b94834))
+
+### Features
+
+* scroll the sidebar to the current page's group when the page changes ([8b42f5a](https://github.com/zenphporg/doczilla/commit/8b42f5a8ac7c0f8a0f9fdb58d628cc95f759c2c1))
+
 ## [1.2.2](https://github.com/zenphporg/doczilla/compare/v1.2.1...v1.2.2) (2026-12-04)
 
 ### Bug Fixes
